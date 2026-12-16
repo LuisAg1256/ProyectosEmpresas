@@ -29,6 +29,12 @@ export const es = {
     verEnEspanol: 'Ver esta página en español',
   },
 
+  estados: {
+    disponible: 'Disponible',
+    bajo_pedido: 'Bajo pedido',
+    agotado: 'Agotado',
+  },
+
   whatsapp: {
     flotante: 'Escribir por WhatsApp a Lailu3D',
   },
@@ -41,50 +47,17 @@ export const es = {
     },
     hero: {
       region: 'Envíos a todo el Ecuador',
-      estado: 'Taller activo',
+      estado: 'Talleres en',
       /** El h1 va en dos partes: la segunda se destaca en cobre. */
       titulo: 'Lo que imaginas,',
       enfasis: 'fabricado.',
       texto:
         'Impresión 3D personalizada, grabado y corte láser. Traes una idea, un boceto o una foto; nosotros la convertimos en una pieza real.',
       ctaPrimario: 'Cotizar mi idea',
-      ctaSecundario: 'Ver catálogo',
+      ctaSecundario: 'Ver trabajos',
       nota: 'Cotizamos por WhatsApp, pieza por pieza. El sitio no procesa pagos en línea.',
     },
-    panel: {
-      etiqueta: 'Taller',
-      estado: 'Operativo',
-      tecnologia: 'Tecnología',
-      tecnologiaValor: 'Láser · Impresiones3D · Modelado3D',
-      material: 'Material base',
-      materialValor: 'PLA BASIC',
-      cantidad: 'Cantidad mínima',
-      cantidadValor: '1 pieza',
-      entrega: 'Entrega',
-      entregaValor: 'Todo el Ecuador',
-    },
-    /**
-     * Micro-datos del hero. Las cifras salen del código (galería, talleres),
-     * nunca se escriben a mano: así no se publica un número que no es cierto.
-     */
-    datos: {
-      piezas: 'Piezas en el archivo',
-      talleres: 'Talleres propios',
-      minimo: 'Pieza mínima por pedido',
-    },
-    franja: {
-      etiqueta: 'Capacidades del taller',
-      items: [
-        'Impresión FDM',
-        'PLA Bambu Lab',
-        'Grabado láser',
-        'Corte láser',
-        'Modelado 3D',
-        'Litofanías',
-      ],
-    },
     servicios: {
-      etiqueta: 'Servicios',
       titulo: 'Qué fabricamos',
       descripcion:
         'Cada trabajo se cotiza según la pieza, el material y el tiempo de producción. Escríbenos y te damos un precio concreto.',
@@ -92,7 +65,6 @@ export const es = {
       meta: 'Precio bajo cotización',
     },
     pasos: {
-      etiqueta: 'Cómo funciona',
       titulo: 'De la idea a la pieza, en tres pasos',
       descripcion:
         'No publicamos precios fijos porque ninguna pieza es igual a otra. Esto es lo que pasa cuando nos escribes.',
@@ -114,15 +86,12 @@ export const es = {
       },
     },
     destacados: {
-      etiqueta: 'Catálogo',
-      titulo: 'Productos listos para pedir',
+      titulo: 'Filamento PLA por bobina',
       descripcion:
-        'Filamentos y piezas con precio referencial. Se piden por WhatsApp, con el código del producto ya cargado en el mensaje.',
-      cta: 'Ver todo el catálogo',
-      meta: 'Precio referencial · USD',
+        'Bobinas Bambu Lab con precio referencial. Se piden por WhatsApp, con el código del producto ya cargado en el mensaje.',
+      cta: 'Ver filamentos',
     },
     trabajos: {
-      etiqueta: 'Trabajos',
       titulo: 'Algunos encargos que hemos hecho',
       descripcion:
         'Piezas que salieron de nuestro taller. Si quieres algo parecido, mándanos la referencia y te lo cotizamos por WhatsApp.',
@@ -136,19 +105,18 @@ export const es = {
       primario: 'Cotizar mi idea',
       secundario: 'Escribir por WhatsApp',
       cobertura: 'Envíos a todo el Ecuador',
-      etiqueta: 'Cotización por WhatsApp',
-      elige: 'O empieza por un servicio',
+      horario: 'Te respondemos en horario laboral, de lunes a sábado.',
     },
   },
 
   /** Copia de cada servicio. El orden y los slugs viven en `lib/servicios.ts`. */
   trabajos: {
+    pedir: 'Cotizar algo así',
     meta: {
       titulo: 'Trabajos realizados',
       descripcion:
         'Galería de piezas impresas en 3D que salieron de nuestro taller en Loja y Cuenca: figuras, llaveros, litofanías y modelos personalizados.',
     },
-    etiqueta: 'Trabajos',
     titulo: 'Trabajos realizados',
     descripcion:
       'Todo lo que ha salido de nuestro taller, de lo más reciente a lo más antiguo. Si quieres algo parecido, mándanos la referencia y te lo cotizamos por WhatsApp.',
@@ -209,27 +177,27 @@ export const es = {
         },
         cuboInfinitoTriangulos: {
           titulo: 'Cubo infinito con relieve de triángulos',
-          categoria: 'Trabajos realizados',
+          categoria: 'Juguete',
           alt: 'Cubo infinito impreso en PLA turquesa con triángulos en relieve en cada cara',
         },
         estrellaFlexible: {
           titulo: 'Estrella flexible de malla articulada',
-          categoria: 'Trabajos realizados',
+          categoria: 'Juguete',
           alt: 'Estrella flexible impresa en PLA lila, formada por eslabones entrelazados y con carita sonriente',
         },
         exhibidorModular: {
           titulo: 'Exhibidor modular de varillas',
-          categoria: 'Trabajos realizados',
+          categoria: 'Exhibidor',
           alt: 'Exhibidor de pie impreso en PLA blanco, armado por módulos y con cinco varillas metálicas',
         },
         trompoEspiral: {
           titulo: 'Trompo en espiral de estrella',
-          categoria: 'Trabajos realizados',
+          categoria: 'Juguete',
           alt: 'Trompo en espiral con forma de estrella, impreso en PLA lila y visto desde arriba',
         },
         dragonArticulado: {
           titulo: 'Dragón articulado',
-          categoria: 'Trabajos realizados',
+          categoria: 'Figura',
           alt: 'Dragón articulado impreso en PLA negro, con cuernos y espinas blancos',
         },
     },
@@ -245,7 +213,7 @@ export const es = {
     laser: {
       titulo: 'Grabado y corte láser',
       texto:
-        'Grabado y corte en piezas a medida, ideal para trabajos de acquitectura y decoración.',
+        'Grabado y corte en piezas a medida, ideal para trabajos de arquitectura y decoración.',
       chips: ['Personalizado', 'A medida'],
     },
     modelado: {
@@ -254,11 +222,17 @@ export const es = {
         'No necesitas un archivo listo. Nos mandas un boceto, una foto o una referencia y nosotros modelamos la pieza.',
       chips: ['Boceto', 'Foto', 'Referencia'],
     },
-    litofania: {
+    filamentos: {
       titulo: 'Venta de filamentos',
       texto:
         'Filamentos PLA, colores sólidos, translúcidos y degradados. Para impresión 3D.',
-      chips: ['PLA', 'Impresión 3D', 'Personalizado'],
+      chips: ['PLA', 'Bobina de 1 kg', 'Bambu Lab'],
+    },
+    lamparas: {
+      titulo: 'Lámparas retrato',
+      texto:
+        'Litofanías personalizadas: mandas una foto y la imagen aparece en la pieza al encender la luz.',
+      chips: ['Litofanía', 'Desde tu foto'],
     },
   },
 
@@ -268,7 +242,6 @@ export const es = {
       descripcion:
         'Filamentos PLA, figuras, llaveros y lámparas personalizadas. Precio referencial, pedido por WhatsApp y envíos a todo el Ecuador.',
     },
-    etiqueta: 'Catálogo',
     titulo: 'Productos y filamentos',
     descripcion:
       'Precios referenciales en USD. El pedido se cierra por WhatsApp: al pulsar el botón de una ficha, el mensaje sale con el nombre, el código y el enlace del producto.',
@@ -301,7 +274,6 @@ export const es = {
         'Cuéntanos qué quieres fabricar y te damos un precio por WhatsApp. Impresión 3D, grabado y corte láser con envíos a todo el Ecuador.',
     },
     miga: 'Cotizar',
-    etiqueta: 'Cotizador',
     titulo: 'Cuéntanos qué quieres fabricar',
     texto:
       'Rellena lo que sepas y el botón abre WhatsApp con todo escrito. No publicamos precios fijos porque ninguna pieza es igual a otra: con estos datos te damos un número concreto.',
@@ -310,6 +282,7 @@ export const es = {
       servicioVacio: 'Elige un servicio (opcional)',
       servicioOtro: 'Otra cosa / no estoy seguro',
       idea: 'Tu idea',
+      comoEsta: 'Quiero algo como:',
       ideaPlaceholder:
         'Ej.: un llavero con el logo de mi negocio, en PLA negro, para entregar a clientes.',
       ideaAyuda:

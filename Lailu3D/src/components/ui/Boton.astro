@@ -39,7 +39,7 @@ const {
 } = Astro.props;
 
 const base =
-  'inline-flex items-center justify-center gap-2 rounded-[4px] font-display font-medium leading-none whitespace-nowrap transition-colors duration-150 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-offset-1 disabled:opacity-40 disabled:pointer-events-none';
+  'inline-flex items-center justify-center gap-2 rounded-[4px] font-display font-medium leading-none whitespace-nowrap transition-[color,background-color,border-color,box-shadow,translate] duration-150 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-offset-1 disabled:opacity-40 disabled:pointer-events-none';
 
 /**
  * El color del anillo de foco va en cada variante y no en la base: dos
@@ -48,11 +48,15 @@ const base =
  */
 const anilloClaro = 'focus-visible:ring-primary focus-visible:ring-offset-background';
 
+/** Solo las variantes con relleno: sin fondo no hay pieza que levantar. */
+const relieve =
+  'shadow-relieve hover:-translate-y-px hover:shadow-relieve-alto active:translate-y-px active:shadow-hundido motion-reduce:hover:translate-y-0 motion-reduce:active:translate-y-0';
+
 const variantes = {
-  primary: `bg-primary text-on-primary hover:bg-primary-container active:bg-on-primary-fixed-variant ${anilloClaro}`,
-  secondary: `bg-surface-lowest text-on-surface border border-outline-variant hover:border-primary hover:bg-surface-low ${anilloClaro}`,
+  primary: `${relieve} bg-primary text-on-primary hover:bg-primary-container active:bg-on-primary-fixed-variant ${anilloClaro}`,
+  secondary: `${relieve} bg-surface-lowest text-on-surface border border-outline-variant hover:border-primary hover:bg-surface-low ${anilloClaro}`,
   ghost: `bg-transparent text-on-surface-variant hover:text-on-surface hover:bg-surface-container ${anilloClaro}`,
-  inverso: `bg-surface-lowest text-primary hover:bg-surface-low active:bg-surface-container ${anilloClaro}`,
+  inverso: `${relieve} bg-surface-lowest text-primary hover:bg-surface-low active:bg-surface-container ${anilloClaro}`,
   'inverso-outline': `bg-transparent text-on-primary border border-primary-fixed hover:bg-primary-container ${anilloClaro}`,
   /** Sobre el negro del footer. El cobre ahi da 6,39:1, asi que puede ser texto. */
   tinta:
@@ -61,7 +65,7 @@ const variantes = {
 
 /** 15px y 17px: el tamaño va en valor explícito para no pelear con el peso del token tipográfico. */
 const tamanos = {
-  md: 'h-10 px-5 text-[15px]',
+  md: 'h-11 px-5 text-[15px]',
   lg: 'h-12 px-6 text-[17px]',
 } as const;
 

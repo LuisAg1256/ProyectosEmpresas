@@ -1,6 +1,8 @@
 ---
 import { Image } from 'astro:assets';
 import type { Trabajo } from '../lib/trabajos';
+import { idiomaPorDefecto, type Idioma } from '../config/site';
+import { t, rutaLocalizada } from '../i18n';
 
 /**
  * Tarjeta de la galeria de trabajos. La comparten la landing (los recientes) y
@@ -24,13 +26,17 @@ interface Props {
 
 const { trabajo, prioridad = false, destacada = false, class: clase = '' } = Astro.props;
 
+const idioma = (Astro.currentLocale ?? idiomaPorDefecto) as Idioma;
+/** El cotizador llega con esta pieza ya escrita en "Tu idea". */
+const cotizar = `${rutaLocalizada('/cotizar', idioma)}?pieza=${encodeURIComponent(trabajo.titulo)}`;
+
 const sizes = destacada
   ? '(min-width: 1024px) 44rem, 90vw'
   : '(min-width: 1024px) 22rem, (min-width: 640px) 45vw, 90vw';
 ---
 
 <li
-  class={`revelar group relative isolate aspect-square overflow-hidden rounded-xl border border-outline-variant bg-surface-container ${clase}`}
+  class={`revelar group relative isolate aspect-square overflow-hidden rounded-xl border border-outline-variant bg-surface-container shadow-relieve ${clase}`}
 >
   <Image
     src={trabajo.imagen}
@@ -47,17 +53,24 @@ const sizes = destacada
     aria-hidden="true"
   >
   </div>
-  <div class="flex h-full flex-col justify-end p-4 md:p-6">
-    <p class="font-display text-label-sm uppercase text-copper">
+  <a
+    href={cotizar}
+    class="flex h-full flex-col justify-end rounded-xl p-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-copper md:p-6"
+  >
+    {/* Placa propia: el cobre no puede depender de lo clara que sea la foto. */}
+    <p class="self-start rounded-[2px] bg-ink/90 px-2 py-0.5 font-display text-label-sm uppercase text-copper">
       {trabajo.categoria}
     </p>
     <p
       class:list={[
-        'mt-1 font-display text-white',
+        'mt-1 font-display text-ink-strong',
         destacada ? 'text-headline-sm md:text-headline-md' : 'text-[15px] leading-5 font-medium md:text-[17px] md:leading-6',
       ]}
     >
       {trabajo.titulo}
     </p>
-  </div>
+    <span class="mt-1 text-body-sm text-ink-strong underline underline-offset-4">
+      {t(idioma).trabajos.pedir}
+    </span>
+  </a>
 </li>

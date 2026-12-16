@@ -27,6 +27,12 @@ export const en: typeof es = {
     verEnEspanol: 'View this page in Spanish',
   },
 
+  estados: {
+    disponible: 'In stock',
+    bajo_pedido: 'Made to order',
+    agotado: 'Out of stock',
+  },
+
   whatsapp: {
     flotante: 'Message Lailu3D on WhatsApp',
   },
@@ -39,45 +45,16 @@ export const en: typeof es = {
     },
     hero: {
       region: 'We deliver anywhere in Ecuador',
-      estado: 'Workshop running',
+      estado: 'Workshops in',
       titulo: 'What you imagine,',
       enfasis: 'made real.',
       texto:
         'Custom 3D printing, laser engraving and cutting. Bring an idea, a sketch or a photo; we turn it into a real object.',
       ctaPrimario: 'Quote my idea',
-      ctaSecundario: 'Browse the catalogue',
+      ctaSecundario: 'See our work',
       nota: 'We quote over WhatsApp, piece by piece. This site does not process online payments.',
     },
-    panel: {
-      etiqueta: 'Workshop',
-      estado: 'Running',
-      tecnologia: 'Technology',
-      tecnologiaValor: 'Laser · 3D printing · 3D modelling',
-      material: 'Base material',
-      materialValor: 'PLA BASIC',
-      cantidad: 'Minimum order',
-      cantidadValor: '1 piece',
-      entrega: 'Delivery',
-      entregaValor: 'Anywhere in Ecuador',
-    },
-    datos: {
-      piezas: 'Pieces in the archive',
-      talleres: 'Own workshops',
-      minimo: 'Minimum pieces per order',
-    },
-    franja: {
-      etiqueta: 'Workshop capabilities',
-      items: [
-        'FDM printing',
-        'Bambu Lab PLA',
-        'Laser engraving',
-        'Laser cutting',
-        '3D modelling',
-        'Lithophanes',
-      ],
-    },
     servicios: {
-      etiqueta: 'Services',
       titulo: 'What we make',
       descripcion:
         'Every job is quoted on the piece, the material and the production time. Write to us and we give you a concrete price.',
@@ -85,7 +62,6 @@ export const en: typeof es = {
       meta: 'Price on request',
     },
     pasos: {
-      etiqueta: 'How it works',
       titulo: 'From idea to object, in three steps',
       descripcion:
         'We do not publish fixed prices because no two pieces are alike. This is what happens when you write to us.',
@@ -107,15 +83,12 @@ export const en: typeof es = {
       },
     },
     destacados: {
-      etiqueta: 'Catalogue',
-      titulo: 'Products ready to order',
+      titulo: 'PLA filament by the spool',
       descripcion:
-        'Filaments and pieces with a reference price. Ordered over WhatsApp, with the product code already in the message.',
-      cta: 'See the whole catalogue',
-      meta: 'Reference price · USD',
+        'Bambu Lab spools with a reference price. Ordered over WhatsApp, with the product code already in the message.',
+      cta: 'See filaments',
     },
     trabajos: {
-      etiqueta: 'Work',
       titulo: 'Some of the jobs we have done',
       descripcion:
         'Pieces that came out of our workshop. If you want something along these lines, send us the reference and we will quote it on WhatsApp.',
@@ -129,18 +102,17 @@ export const en: typeof es = {
       primario: 'Quote my idea',
       secundario: 'Message us on WhatsApp',
       cobertura: 'We deliver anywhere in Ecuador',
-      etiqueta: 'Quotes over WhatsApp',
-      elige: 'Or start from a service',
+      horario: 'We reply during working hours, Monday to Saturday.',
     },
   },
 
   trabajos: {
+    pedir: 'Quote something like this',
     meta: {
       titulo: 'Completed work',
       descripcion:
         'Gallery of 3D printed pieces from our workshop in Loja and Cuenca: figures, keychains, lithophanes and custom models.',
     },
-    etiqueta: 'Work',
     titulo: 'Completed work',
     descripcion:
       'Everything that has come out of our workshop, newest first. If you want something along these lines, send us the reference and we will quote it on WhatsApp.',
@@ -200,27 +172,27 @@ export const en: typeof es = {
         },
         cuboInfinitoTriangulos: {
           titulo: 'Infinity cube with triangle relief',
-          categoria: 'Completed work',
+          categoria: 'Toy',
           alt: 'Infinity cube printed in turquoise PLA with raised triangles on each face',
         },
         estrellaFlexible: {
           titulo: 'Flexible star with articulated mesh',
-          categoria: 'Completed work',
+          categoria: 'Toy',
           alt: 'Flexible star printed in lilac PLA, made of interlocking links and with a smiling face',
         },
         exhibidorModular: {
           titulo: 'Modular rod display stand',
-          categoria: 'Completed work',
+          categoria: 'Display stand',
           alt: 'Standing display printed in white PLA, assembled from modules with five metal rods',
         },
         trompoEspiral: {
           titulo: 'Star spiral spinning top',
-          categoria: 'Completed work',
+          categoria: 'Toy',
           alt: 'Star-shaped spiral spinning top printed in lilac PLA, seen from above',
         },
         dragonArticulado: {
           titulo: 'Articulated dragon',
-          categoria: 'Completed work',
+          categoria: 'Figure',
           alt: 'Articulated dragon printed in black PLA with white horns and spines',
         },
     },
@@ -245,11 +217,17 @@ export const en: typeof es = {
         'You do not need a finished file. Send us a sketch, a photo or a reference and we model the piece.',
       chips: ['Sketch', 'Photo', 'Reference'],
     },
-    litofania: {
+    filamentos: {
       titulo: 'Filament sales',
       texto:
-        'PLA filaments in solid, translucent and gradient colours. For 3D printing.',
-      chips: ['PLA', '3D printing', 'Personalised'],
+        'PLA filament in solid, translucent and gradient colours. For 3D printing.',
+      chips: ['PLA', '1 kg spool', 'Bambu Lab'],
+    },
+    lamparas: {
+      titulo: 'Portrait lamps',
+      texto:
+        'Custom lithophanes: send us a photo and the image appears in the piece when the light is on.',
+      chips: ['Lithophane', 'From your photo'],
     },
   },
 
@@ -259,7 +237,6 @@ export const en: typeof es = {
       descripcion:
         'PLA filaments, figures, keychains and custom lamps. Reference prices, ordering over WhatsApp and delivery anywhere in Ecuador.',
     },
-    etiqueta: 'Catalogue',
     titulo: 'Products and filaments',
     descripcion:
       'Reference prices in USD. Orders are closed over WhatsApp: press the button on a product page and the message goes out with its name, code and link.',
@@ -292,7 +269,6 @@ export const en: typeof es = {
         'Tell us what you want made and we give you a price on WhatsApp. 3D printing, laser engraving and cutting, delivered anywhere in Ecuador.',
     },
     miga: 'Quote',
-    etiqueta: 'Quote form',
     titulo: 'Tell us what you want made',
     texto:
       'Fill in what you know and the button opens WhatsApp with everything written. We do not publish fixed prices because no two pieces are alike: with these details we give you a concrete number.',
@@ -301,6 +277,7 @@ export const en: typeof es = {
       servicioVacio: 'Choose a service (optional)',
       servicioOtro: 'Something else / not sure',
       idea: 'Your idea',
+      comoEsta: 'I would like something like:',
       ideaPlaceholder:
         'E.g.: a keychain with my shop logo, in black PLA, to hand out to customers.',
       ideaAyuda:

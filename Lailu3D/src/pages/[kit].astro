@@ -12,6 +12,11 @@ import Campo from '../components/ui/Campo.astro';
  * para ver todas las variantes juntas y comparar con Master/screen.png.
  * Va con `noindex`.
  */
+/** Solo existe en desarrollo: en producción no se genera ninguna ruta. */
+export function getStaticPaths() {
+  return import.meta.env.DEV ? [{ params: { kit: 'kit' } }] : [];
+}
+
 const tintas = [
   ['surface', 'bg-surface'],
   ['surface-low', 'bg-surface-low'],
@@ -30,7 +35,6 @@ const tintas = [
   noindex
 >
   <Seccion
-    etiqueta="Interno"
     titulo="Kit de componentes"
     descripcion="Variantes del sistema Precision Industrial Studio. Esta ruta no se indexa y no está enlazada desde el sitio."
     nivelTitulo={1}

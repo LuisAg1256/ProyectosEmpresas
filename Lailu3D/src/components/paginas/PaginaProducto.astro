@@ -80,10 +80,10 @@ const relacionados = (await getCollection('productos'))
 
   <div class="px-margin-mobile py-10 md:px-margin md:py-16">
     <div class="mx-auto max-w-6xl">
-      <nav aria-label={txt.nav.migas} class="mb-8">
+      <nav aria-label={txt.nav.migas} class="mb-4">
         <ol class="flex flex-wrap items-center gap-2 text-body-sm text-on-surface-variant">
           <li>
-            <a href={rutaLocalizada('/', idioma)} class="hover:text-on-surface">
+            <a href={rutaLocalizada('/', idioma)} class="inline-flex min-h-11 min-w-11 items-center hover:text-on-surface">
               {txt.nav.inicio}
             </a>
           </li>
@@ -91,7 +91,7 @@ const relacionados = (await getCollection('productos'))
           <li>
             <a
               href={rutaLocalizada('/productos', idioma)}
-              class="hover:text-on-surface"
+              class="inline-flex min-h-11 min-w-11 items-center hover:text-on-surface"
             >
               {txt.nav.catalogo}
             </a>

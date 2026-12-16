@@ -1,13 +1,15 @@
 ---
 import { getCollection } from 'astro:content';
+import type { ImageMetadata } from 'astro';
 import { Image } from 'astro:assets';
 import fotoHero from '../../assets/trabajos/ave-personalizada.jpg';
 import Layout from '../../layouts/Layout.astro';
 import Seccion from '../ui/Seccion.astro';
 import Boton from '../ui/Boton.astro';
 import Chip from '../ui/Chip.astro';
+import fotoLampara from '../../assets/trabajos/litofania-encendida.jpg';
+import fotoImpresion from '../../assets/trabajos/cubo-infinito.jpg';
 import IconoServicio from '../ui/IconoServicio.astro';
-import TarjetaProducto from '../TarjetaProducto.astro';
 import TarjetaTrabajo from '../TarjetaTrabajo.astro';
 import IconoWhatsApp from '../ui/IconoWhatsApp.astro';
 import JsonLd from '../JsonLd.astro';
@@ -33,15 +35,6 @@ const ruta = (destino: string) => rutaLocalizada(destino, idioma);
 
 const catalogo = await getCollection('productos');
 
-/**
- * Destacados del catalogo. Se marcan con `destacado: true` en el frontmatter
- * del producto: la landing no mantiene su propia lista.
- */
-const destacados = catalogo
-  .filter((p) => p.data.destacado)
-  .sort((a, b) => a.data.orden - b.data.orden)
-  .slice(0, 4);
-
 /** Colores publicados, para las muestras de la tarjeta de filamentos. */
 const muestras = [...catalogo]
   .sort((a, b) => a.data.orden - b.data.orden)
@@ -54,30 +47,25 @@ const pasos = [
 ];
 
 const galeria = trabajos(idioma);
-/** Los ultimos trabajos subidos. La galeria completa vive en `/trabajos`. */
-const recientes = galeria.slice(0, TRABAJOS_EN_INICIO);
-
-/**
- * Micro-datos del hero. Todos salen del codigo: si la galeria crece, la cifra
- * crece sola, y no hay manera de publicar un numero inventado.
- * El minimo es el mismo dato que `panel.cantidadValor` ("1 pieza").
- */
-const datos = [
-  { valor: String(galeria.length), etiqueta: txt.inicio.datos.piezas, cobre: false },
-  { valor: String(site.sucursales.length), etiqueta: txt.inicio.datos.talleres, cobre: true },
-  { valor: '1', etiqueta: txt.inicio.datos.minimo, cobre: false },
-];
+/** Los ultimos trabajos subidos, sin repetir la foto de portada. La galeria completa vive en `/trabajos`. */
+const recientes = galeria.filter((p) => p.clave !== 'avePersonalizada').slice(0, TRABAJOS_EN_INICIO);
 
 const piezaHero = txt.trabajos.piezas.avePersonalizada;
 
 /**
- * Mosaico de servicios: en escritorio, la primera y la ultima tarjeta ocupan
- * dos columnas y las del medio una. Literales completos, para que Tailwind las
- * genere.
+ * Mosaico de servicios en 3 columnas: 2+1, 1+2 y lámparas a todo el ancho.
+ * Literales completos, para que Tailwind las genere.
  */
-const anchas: Partial<Record<SlugServicio, true>> = {
-  'impresion-3d': true,
-  litofania: true,
+const anchas: Partial<Record<SlugServicio, string>> = {
+  'impresion-3d': 'lg:col-span-2',
+  filamentos: 'lg:col-span-2',
+  lamparas: 'md:col-span-2 lg:col-span-3',
+};
+
+/** Tarjetas con foto de fondo en la mitad derecha. */
+const fotos: Partial<Record<SlugServicio, ImageMetadata>> = {
+  'impresion-3d': fotoImpresion,
+  lamparas: fotoLampara,
 };
 
 const waIdea = waGeneral(idioma, ruta('/'));
@@ -95,17 +83,11 @@ const waIdea = waGeneral(idioma, ruta('/'));
 
     <div class="mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-12 lg:gap-10">
       <div class="lg:col-span-7">
-        <p
-          class="inline-flex items-center gap-2 rounded-[4px] border border-outline-variant bg-surface-lowest px-3 py-1.5 font-display text-label-sm uppercase text-primary shadow-[0_1px_2px_color-mix(in_srgb,var(--color-on-surface)_6%,transparent)]"
-        >
-          <span class="pulso size-1.5 rounded-full bg-copper" aria-hidden="true"></span>
-          {txt.inicio.hero.estado} · {site.sucursales.join(' · ')}
-        </p>
 
         <h1 class="mt-6 text-display-lg-mobile md:text-display-lg text-on-surface">
           {txt.inicio.hero.titulo}
           {/* Sin cursiva: Space Grotesk no la tiene y el navegador la falsearia. */}
-          <span class="block bg-linear-to-r from-primary to-copper-hover bg-clip-text text-transparent">
+          <span class="block text-primary">
             {txt.inicio.hero.enfasis}
           </span>
         </h1>
@@ -114,42 +96,23 @@ const waIdea = waGeneral(idioma, ruta('/'));
           {txt.inicio.hero.texto}
         </p>
 
-        <div class="mt-8 flex flex-wrap gap-3">
+        <div class="mt-8 flex flex-col items-start gap-3 sm:flex-row">
           <Boton href={ruta('/cotizar')} tamano="lg">
             {txt.inicio.hero.ctaPrimario}
           </Boton>
-          <Boton href={ruta('/productos')} variante="secondary" tamano="lg">
+          <Boton href="#trabajos" variante="secondary" tamano="lg">
             {txt.inicio.hero.ctaSecundario}
           </Boton>
         </div>
 
         <p class="mt-5 text-body-sm text-on-surface-variant">
-          {txt.inicio.hero.nota}
+          {txt.inicio.hero.nota} {txt.inicio.hero.estado} {site.sucursales.join(' · ')}.
         </p>
 
-        <dl class="mt-10 grid max-w-xl grid-cols-3 border-t border-outline-variant pt-6">
-          {
-            datos.map((dato, i) => (
-              <div class:list={['flex flex-col-reverse gap-1', i > 0 && 'border-l border-outline-variant pl-4 md:pl-6', i < datos.length - 1 && 'pr-4']}>
-                <dt class="font-display text-label-sm uppercase text-on-surface-variant">
-                  {dato.etiqueta}
-                </dt>
-                <dd
-                  class:list={[
-                    'font-display text-headline-md md:text-[32px] md:leading-10 font-semibold tabular',
-                    dato.cobre ? 'text-primary' : 'text-on-surface',
-                  ]}
-                >
-                  {dato.valor}
-                </dd>
-              </div>
-            ))
-          }
-        </dl>
       </div>
 
       {/* Foto de una pieza real con insignia flotante de vidrio (hero de Stitch). */}
-      <figure class="lg:col-span-5">
+      <figure class="order-first lg:order-last lg:col-span-5">
         <div class="elev-3 group relative overflow-hidden rounded-xl">
           <Image
             src={fotoHero}
@@ -158,7 +121,7 @@ const waIdea = waGeneral(idioma, ruta('/'));
             sizes="(min-width: 1024px) 28rem, 90vw"
             loading="eager"
             fetchpriority="high"
-            class="aspect-[4/5] w-full object-cover transition-transform duration-1000 ease-out group-hover:scale-[1.04]"
+            class="aspect-[4/3] w-full lg:aspect-[4/5] object-cover transition-transform duration-1000 ease-out group-hover:scale-[1.04]"
           />
           <div class="pointer-events-none absolute inset-0 bg-linear-to-t from-ink/55 via-transparent to-transparent" aria-hidden="true"></div>
 
@@ -174,20 +137,6 @@ const waIdea = waGeneral(idioma, ruta('/'));
             <p class="font-display text-[15px] leading-5 font-medium text-on-surface">
               {piezaHero.titulo}
             </p>
-            <dl class="mt-3 grid grid-cols-3 gap-3 border-t border-outline-variant pt-3">
-              <div>
-                <dt class="font-display text-label-sm uppercase text-on-surface-variant">{txt.inicio.panel.material}</dt>
-                <dd class="mt-0.5 text-body-sm text-on-surface">{txt.inicio.panel.materialValor}</dd>
-              </div>
-              <div>
-                <dt class="font-display text-label-sm uppercase text-on-surface-variant">{txt.inicio.panel.cantidad}</dt>
-                <dd class="mt-0.5 text-body-sm text-on-surface tabular">{txt.inicio.panel.cantidadValor}</dd>
-              </div>
-              <div>
-                <dt class="font-display text-label-sm uppercase text-on-surface-variant">{txt.inicio.panel.entrega}</dt>
-                <dd class="mt-0.5 text-body-sm text-on-surface">{txt.inicio.panel.entregaValor}</dd>
-              </div>
-            </dl>
           </div>
         </div>
         <div class="regla mx-1 mt-3 h-2 text-outline" aria-hidden="true"></div>
@@ -195,57 +144,34 @@ const waIdea = waGeneral(idioma, ruta('/'));
     </div>
   </section>
 
-  {/* --- Franja de capacidades (en Stitch, franja de clientes: aqui no se inventan) --- */}
-  <section
-    class="border-y border-outline-variant bg-surface-low px-margin-mobile py-5 md:px-margin"
-    aria-label={txt.inicio.franja.etiqueta}
-  >
-    <div class="mx-auto flex max-w-6xl flex-col gap-3 md:flex-row md:items-center md:gap-8">
-      <p class="shrink-0 font-display text-label-sm uppercase text-on-surface-variant">
-        {txt.inicio.franja.etiqueta}
-      </p>
-      <span class="hidden h-4 w-px bg-outline-variant md:block" aria-hidden="true"></span>
-      <ul class="flex flex-wrap items-center gap-x-5 gap-y-2">
-        {
-          txt.inicio.franja.items.map((item) => (
-            <li class="inline-flex items-center gap-2 font-display text-[15px] leading-6 font-medium text-on-surface">
-              <span class="size-1 rounded-full bg-copper" aria-hidden="true" />
-              {item}
-            </li>
-          ))
-        }
-      </ul>
-    </div>
-  </section>
-
   {/* --- Servicios --- */}
   <Seccion
     id="servicios"
-    indice="01"
-    etiqueta={txt.inicio.servicios.etiqueta}
     titulo={txt.inicio.servicios.titulo}
     descripcion={txt.inicio.servicios.descripcion}
     meta={txt.inicio.servicios.meta}
   >
     <ul class="grid gap-4 md:grid-cols-2 lg:grid-cols-3 lg:gap-5">
       {
-        slugsServicio.map((slug, i) => {
+        slugsServicio.map((slug) => {
           const servicio = txt.servicios[slug];
-          const ancha = anchas[slug] === true;
+          const ancha = anchas[slug];
+          const foto = fotos[slug];
+          const filamentos = slug === 'filamentos';
           return (
-            <li class:list={['revelar', ancha && 'lg:col-span-2']}>
+            <li class:list={['revelar', ancha]}>
               {/* El cotizador llega con el servicio ya elegido. */}
               <a
-                href={`${ruta('/cotizar')}?servicio=${slug}`}
-                class="group relative isolate flex h-full flex-col overflow-hidden rounded-xl border border-outline-variant bg-surface-lowest p-6 transition-[border-color,box-shadow] duration-300 hover:border-copper/60 hover:shadow-[0_16px_40px_-12px_color-mix(in_srgb,var(--color-primary)_18%,transparent)] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background md:p-8"
+                href={filamentos ? ruta('/productos') : `${ruta('/cotizar')}?servicio=${slug}`}
+                class="group relative isolate flex h-full flex-col overflow-hidden rounded-xl border border-outline-variant bg-surface-lowest p-6 shadow-relieve transition-[border-color,box-shadow] duration-300 hover:border-copper/60 hover:shadow-relieve-alto focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background md:p-8"
               >
-                {slug === 'impresion-3d' && (
+                {foto && (
                   <div
                     class="pointer-events-none absolute inset-y-0 right-0 -z-10 hidden w-1/2 [mask-image:linear-gradient(to_right,transparent,black_55%)] lg:block"
                     aria-hidden="true"
                   >
                     <Image
-                      src={recientes[0]?.imagen ?? fotoHero}
+                      src={foto}
                       alt=""
                       widths={[400, 800]}
                       sizes="24rem"
@@ -259,38 +185,23 @@ const waIdea = waGeneral(idioma, ruta('/'));
                   <span class="flex size-11 items-center justify-center rounded-lg border border-copper/25 bg-copper/10 text-primary">
                     <IconoServicio servicio={slug} class="size-[22px]" />
                   </span>
-                  <span class:list={['font-display text-label-sm uppercase tabular', slug === 'impresion-3d' ? 'text-on-surface-variant lg:hidden' : 'text-on-surface-variant']}>
-                    {String(i + 1).padStart(2, '0')}
-                  </span>
                 </div>
 
-                <h3 class:list={['mt-6 text-on-surface', ancha ? 'text-headline-sm md:text-headline-md' : 'text-headline-sm', slug === 'impresion-3d' && 'lg:max-w-[50%]']}>
+                <h3 class:list={['mt-6 text-on-surface', ancha ? 'text-headline-sm md:text-headline-md' : 'text-headline-sm', foto && 'lg:max-w-[50%]']}>
                   {servicio.titulo}
                 </h3>
-                <p class:list={['mt-3 flex-1 text-body-md text-on-surface-variant', slug === 'impresion-3d' ? 'lg:max-w-[50%]' : 'max-w-md']}>
+                <p class:list={['mt-3 flex-1 text-body-md text-on-surface-variant', foto ? 'lg:max-w-[50%]' : 'max-w-md']}>
                   {servicio.texto}
                 </p>
 
-                {slug === 'litofania' && muestras.length > 0 && (
-                  <ul class="mt-5 flex flex-wrap gap-2" aria-hidden="true">
-                    {muestras.map((m) => (
-                      <li
-                        class="size-7 rounded-[4px] border border-outline-variant"
-                        style={`background-color: ${m.hex}`}
-                        title={m.nombre}
-                      />
-                    ))}
-                  </ul>
-                )}
-
-                <div class:list={['mt-5 flex flex-wrap gap-2', slug === 'impresion-3d' && 'lg:max-w-[50%]']}>
+                <div class:list={['mt-5 flex flex-wrap gap-2', foto && 'lg:max-w-[50%]']}>
                   {servicio.chips.map((chip) => (
                     <Chip>{chip}</Chip>
                   ))}
                 </div>
 
                 <span class="mt-6 inline-flex items-center gap-2 font-display text-[15px] leading-5 font-medium text-primary">
-                  {txt.inicio.servicios.cta}
+                  {filamentos ? txt.inicio.destacados.cta : txt.inicio.servicios.cta}
                   <svg class="size-4 transition-transform duration-300 group-hover:translate-x-1" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
                     <path d="M3 8h10M9 4l4 4-4 4" stroke-linecap="square" />
                   </svg>
@@ -303,75 +214,9 @@ const waIdea = waGeneral(idioma, ruta('/'));
     </ul>
   </Seccion>
 
-  {/* --- Cómo funciona: linea de tiempo --- */}
-  <Seccion
-    id="como-funciona"
-    indice="02"
-    etiqueta={txt.inicio.pasos.etiqueta}
-    titulo={txt.inicio.pasos.titulo}
-    descripcion={txt.inicio.pasos.descripcion}
-    meta={txt.inicio.pasos.meta}
-    fondo="alterno"
-  >
-    <ol class="grid gap-10 md:grid-cols-3 md:gap-8">
-      {
-        pasos.map((paso, i) => (
-          <li class="revelar group relative">
-            <div class="flex items-center gap-3" aria-hidden="true">
-              <span class="size-3 shrink-0 rounded-full border-2 border-copper bg-surface-low transition-colors duration-300 group-hover:bg-copper" />
-              {i < pasos.length - 1 && (
-                <span class="hidden h-px flex-1 bg-linear-to-r from-copper/60 to-outline-variant md:block" />
-              )}
-            </div>
-            <p class="trazo mt-6 font-display text-[64px] leading-none font-semibold tracking-[-0.04em] tabular" aria-hidden="true">
-              {paso.numero}
-            </p>
-            <h3 class="mt-4 text-headline-sm text-on-surface">
-              <span class="sr-only">{paso.numero}. </span>
-              {paso.titulo}
-            </h3>
-            <p class="mt-2 max-w-sm text-body-md text-on-surface-variant">
-              {paso.texto}
-            </p>
-          </li>
-        ))
-      }
-    </ol>
-  </Seccion>
-
-  {/* --- Destacados del catálogo --- */}
-  {
-    destacados.length > 0 && (
-      <Seccion
-        id="catalogo"
-        indice="03"
-        etiqueta={txt.inicio.destacados.etiqueta}
-        titulo={txt.inicio.destacados.titulo}
-        descripcion={txt.inicio.destacados.descripcion}
-        meta={txt.inicio.destacados.meta}
-      >
-        <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {destacados.map((producto) => (
-            <div class="revelar grid">
-              <TarjetaProducto producto={producto} idioma={idioma} />
-            </div>
-          ))}
-        </div>
-
-        <div class="mt-10">
-          <Boton href={ruta('/productos')} variante="secondary">
-            {txt.inicio.destacados.cta}
-          </Boton>
-        </div>
-      </Seccion>
-    )
-  }
-
   {/* --- Trabajos previos: mosaico, la mas reciente en grande --- */}
   <Seccion
     id="trabajos"
-    indice={destacados.length > 0 ? '04' : '03'}
-    etiqueta={txt.inicio.trabajos.etiqueta}
     titulo={txt.inicio.trabajos.titulo}
     descripcion={txt.inicio.trabajos.descripcion}
     meta={txt.inicio.trabajos.meta}
@@ -401,6 +246,64 @@ const waIdea = waGeneral(idioma, ruta('/'));
     </div>
   </Seccion>
 
+  {/* --- Cómo funciona: linea de tiempo --- */}
+  <Seccion
+    id="como-funciona"
+    titulo={txt.inicio.pasos.titulo}
+    descripcion={txt.inicio.pasos.descripcion}
+    meta={txt.inicio.pasos.meta}
+  >
+    <ol class="grid gap-10 md:grid-cols-3 md:gap-8">
+      {
+        pasos.map((paso, i) => (
+          <li class="revelar group relative">
+            <div class="flex items-center gap-3" aria-hidden="true">
+              <span class="size-3 shrink-0 rounded-full border-2 border-copper bg-background transition-colors duration-300 group-hover:bg-copper" />
+              {i < pasos.length - 1 && (
+                <span class="hidden h-px flex-1 bg-linear-to-r from-copper/60 to-outline-variant md:block" />
+              )}
+            </div>
+            <p class="trazo mt-6 font-display text-[64px] leading-none font-semibold tracking-[-0.04em] tabular" aria-hidden="true">
+              {paso.numero}
+            </p>
+            <h3 class="mt-4 text-headline-sm text-on-surface">
+              <span class="sr-only">{paso.numero}. </span>
+              {paso.titulo}
+            </h3>
+            <p class="mt-2 max-w-sm text-body-md text-on-surface-variant">
+              {paso.texto}
+            </p>
+          </li>
+        ))
+      }
+    </ol>
+  </Seccion>
+
+  {/* --- Filamentos: bloque compacto, el catálogo completo vive en `/productos` --- */}
+  {
+    catalogo.length > 0 && (
+      <section id="catalogo" class="px-margin-mobile md:px-margin">
+        <div class="revelar elev-1 mx-auto flex max-w-6xl flex-col gap-5 rounded-lg p-6 md:flex-row md:items-center md:justify-between">
+          <div class="max-w-2xl">
+            <h2 class="text-headline-sm text-on-surface">{txt.inicio.destacados.titulo}</h2>
+            <p class="mt-1 text-body-md text-on-surface-variant">{txt.inicio.destacados.descripcion}</p>
+            <ul class="mt-3 flex flex-wrap gap-x-4 gap-y-2">
+              {muestras.map((m) => (
+                <li class="inline-flex items-center gap-2 text-body-sm text-on-surface-variant">
+                  <span class="size-4 rounded-[2px] border border-outline" style={`background-color: ${m.hex}`} aria-hidden="true" />
+                  {m.nombre}
+                </li>
+              ))}
+            </ul>
+          </div>
+          <Boton href={ruta('/productos')} variante="secondary" class="shrink-0">
+            {txt.inicio.destacados.cta}
+          </Boton>
+        </div>
+      </section>
+    )
+  }
+
   {/* --- CTA final: banda calida con halo cobrizo (cierre de Stitch) --- */}
   <section class="px-margin-mobile py-16 md:px-margin md:py-24">
     <div
@@ -409,9 +312,6 @@ const waIdea = waGeneral(idioma, ruta('/'));
       <div class="halo pointer-events-none absolute inset-0 -z-10" aria-hidden="true"></div>
       <div class="regla pointer-events-none absolute inset-x-8 bottom-4 h-2 text-outline-variant" aria-hidden="true"></div>
 
-      <p class="font-display text-label-md uppercase text-primary">
-        {txt.inicio.cta.etiqueta}
-      </p>
       <h2 class="mx-auto mt-4 max-w-3xl text-headline-lg-mobile md:text-display-lg text-on-surface">
         {txt.inicio.cta.titulo}
       </h2>
@@ -423,41 +323,23 @@ const waIdea = waGeneral(idioma, ruta('/'));
         <Boton href={ruta('/cotizar')} tamano="lg">
           {txt.inicio.cta.primario}
         </Boton>
-        {/* Salida directa para quien solo quiere preguntar algo suelto. */}
-        <Boton href={waIdea} externo variante="secondary" tamano="lg">
-          <IconoWhatsApp class="size-5" />
-          {txt.inicio.cta.secundario}
-        </Boton>
       </div>
 
-      {/*
-        En Stitch aqui va un formulario de nombre y correo. Este sitio no tiene
-        backend: en su lugar, atajos al cotizador con el servicio ya elegido.
-      */}
-      <div class="mx-auto mt-10 max-w-3xl border-t border-outline-variant/80 pt-6">
-        <p class="font-display text-label-sm uppercase text-on-surface-variant">
-          {txt.inicio.cta.elige}
-        </p>
-        <ul class="mt-4 flex flex-wrap justify-center gap-2">
-          {
-            slugsServicio.map((slug) => (
-              <li>
-                <a
-                  href={`${ruta('/cotizar')}?servicio=${slug}`}
-                  class="inline-flex items-center gap-2 rounded-[4px] border border-outline-variant bg-surface-lowest/70 px-3 py-2 text-body-sm text-on-surface transition-colors hover:border-copper hover:bg-surface-lowest"
-                >
-                  <IconoServicio servicio={slug} class="size-4 text-primary" />
-                  {txt.servicios[slug].titulo}
-                </a>
-              </li>
-            ))
-          }
-        </ul>
-      </div>
+      {/* Salida directa para quien solo quiere preguntar algo suelto. */}
+      <a
+        href={waIdea}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="mt-3 inline-flex min-h-11 items-center gap-2 text-body-md text-primary underline underline-offset-4"
+      >
+        <IconoWhatsApp class="size-5" />
+        {txt.inicio.cta.secundario}
+      </a>
 
       <p class="mt-8 text-body-sm text-on-surface-variant tabular">
         {site.whatsapp.display} · {txt.inicio.cta.cobertura}
       </p>
+      <p class="mt-1 text-body-sm text-on-surface-variant">{txt.inicio.cta.horario}</p>
     </div>
   </section>
 </Layout>

@@ -96,7 +96,7 @@ En `es.ts` y `en.ts`, dentro de `trabajos.piezas`, agrega cada clave después de
 ```ts
         dragonArticulado: {
           titulo: 'Dragón articulado',
-          categoria: 'Trabajos realizados',
+          categoria: 'Figura', // tipo de pieza: Figura, Llavero, Juguete, Litofanía, Exhibidor… nunca "Trabajos realizados"
           alt: '…',
         },
 ```

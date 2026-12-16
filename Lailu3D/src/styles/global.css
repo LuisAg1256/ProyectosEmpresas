@@ -216,6 +216,15 @@
   --spacing-gutter-mobile: 1rem;
   --spacing-margin: 3rem;
   --spacing-margin-mobile: 1.25rem;
+
+  /*
+   * --- Relieve ---
+   * Botones y tarjetas se sienten piezas apoyadas sobre el banco: reposo,
+   * levantada (hover) y presionada (active).
+   */
+  --shadow-relieve: 0 1px 2px rgb(24 25 28 / 0.1), 0 8px 18px -6px rgb(82 68 57 / 0.24);
+  --shadow-relieve-alto: 0 2px 4px rgb(24 25 28 / 0.1), 0 20px 40px -12px rgb(137 77 13 / 0.32);
+  --shadow-hundido: 0 1px 2px rgb(24 25 28 / 0.16);
 }
 
 /*
@@ -230,9 +239,7 @@
 @utility elev-2 {
   background-color: var(--color-surface-lowest);
   border: 1px solid var(--color-outline-variant);
-  box-shadow:
-    0 1px 3px rgb(26 27 30 / 0.04),
-    0 8px 24px -6px rgb(133 116 103 / 0.08);
+  box-shadow: var(--shadow-relieve);
 }
 
 @utility elev-3 {
@@ -382,5 +389,10 @@
 
   h1, h2, h3, h4, h5, h6 {
     font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
   }
 }

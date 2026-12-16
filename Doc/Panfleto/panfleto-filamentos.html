@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lailu3D — Catálogo de filamentos</title>
+<style>
+  @font-face { font-family: 'Space Grotesk'; font-weight: 300 700; src: url('../../Lailu3D/public/fonts/space-grotesk-latin-wght-normal.woff2') format('woff2'); }
+  @font-face { font-family: 'Space Grotesk'; font-weight: 300 700; src: url('../../Lailu3D/public/fonts/space-grotesk-latin-ext-wght-normal.woff2') format('woff2'); unicode-range: U+0100-024F; }
+  @font-face { font-family: 'Hanken Grotesk'; font-weight: 100 900; src: url('../../Lailu3D/public/fonts/hanken-grotesk-latin-wght-normal.woff2') format('woff2'); }
+  @font-face { font-family: 'Hanken Grotesk'; font-weight: 100 900; src: url('../../Lailu3D/public/fonts/hanken-grotesk-latin-ext-wght-normal.woff2') format('woff2'); unicode-range: U+0100-024F; }
+
+  /* Tokens tomados de Lailu3D/src/styles/global.css */
+  :root {
+    --surface: #fbf9f5; --surface-low: #f5f2eb; --surface-container: #efebe2;
+    --on-surface: #18191c; --on-surface-variant: #524439;
+    --outline: #857467; --outline-variant: #e5e0d8;
+    --copper: #c8873f; --primary: #894d0d; --primary-fixed: #ffdcc2;
+    --ink: #0e0f11; --ink-raised: #16171a; --ink-line: #2c2f36; --ink-text: #a09b92; --ink-strong: #f2f0ec;
+    --sand-1: #f7f2e8; --sand-2: #efe6d6; --sand-3: #e9dec9;
+    --display: 'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
+    --body: 'Hanken Grotesk', ui-sans-serif, system-ui, sans-serif;
+  }
+  @page { size: A4; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { background: #d9d4cb; font-family: var(--body); color: var(--on-surface); font-size: 8.5pt; line-height: 1.4; }
+
+  .page { width: 210mm; height: 297mm; margin: 10mm auto; background: var(--surface); position: relative; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 4px 24px rgb(0 0 0 / .18); }
+  @media print { body { background: none; } .page { margin: 0; box-shadow: none; break-after: page; } }
+
+  /* --- Cabecera --- */
+  .hero { background: var(--ink); color: var(--ink-strong); padding: 11mm 12mm 9mm; position: relative; }
+  .hero::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 1.4mm; background: linear-gradient(90deg, var(--copper), #f9871c 60%, var(--primary)); }
+  .hero-top { display: flex; justify-content: space-between; align-items: center; }
+  .hero-top svg { height: 13mm; width: auto; }
+  .chip { font-family: var(--display); font-size: 7.5pt; letter-spacing: .14em; text-transform: uppercase; border: 1px solid var(--ink-line); color: var(--ink-text); padding: 1.6mm 3.2mm; border-radius: 99px; }
+  .hero h1 { font-family: var(--display); font-weight: 600; font-size: 32pt; line-height: 1.02; letter-spacing: -.03em; margin-top: 8mm; }
+  .hero h1 em { font-style: normal; color: var(--copper); }
+  .hero p { color: var(--ink-text); font-size: 10pt; margin-top: 3mm; max-width: 140mm; }
+
+  .body { padding: 7mm 12mm 0; }
+
+  /* --- PLA vs PETG --- */
+  .compare { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm; margin-bottom: 6mm; }
+  .compare div { background: linear-gradient(135deg, var(--sand-1), var(--sand-3)); border-radius: 3mm; padding: 4mm 5mm; border: 1px solid var(--outline-variant); }
+  .compare h3 { font-family: var(--display); font-size: 13pt; font-weight: 600; color: var(--primary); }
+  .compare p { color: var(--on-surface-variant); margin-top: 1mm; }
+  .compare b { color: var(--on-surface); }
+
+  /* --- Familias --- */
+  .eyebrow { font-family: var(--display); font-size: 7pt; letter-spacing: .16em; text-transform: uppercase; color: var(--copper); font-weight: 600; }
+  .fam { margin-bottom: 5mm; }
+  .fam-head { display: flex; align-items: baseline; gap: 3mm; border-bottom: 1px solid var(--outline-variant); padding-bottom: 1.5mm; margin-bottom: 3mm; }
+  .fam-head h2 { font-family: var(--display); font-size: 14pt; font-weight: 600; letter-spacing: -.01em; }
+  .fam-head span { color: var(--outline); font-size: 7.5pt; }
+  .fam-head .n { margin-left: auto; font-family: var(--display); font-size: 7pt; color: var(--primary); background: var(--primary-fixed); padding: .6mm 2.4mm; border-radius: 99px; }
+
+  .grid { display: grid; grid-template-columns: repeat(10, 1fr); gap: 3mm 1.5mm; }
+  /* cada tarjeta crece según cuántos colores tiene */
+  .cards { display: flex; flex-wrap: wrap; gap: 3mm; }
+  .card { background: var(--surface-low); border: 1px solid var(--outline-variant); border-radius: 3mm; padding: 3mm 3mm 3mm; display: flex; flex-direction: column; }
+  .card h3 { font-family: var(--display); font-size: 10pt; font-weight: 600; }
+  .card p { color: var(--on-surface-variant); font-size: 7pt; line-height: 1.3; margin: .5mm 0 2.5mm; }
+  .card .grid { display: flex; flex-wrap: wrap; gap: 0; margin-top: auto; }
+  .card .sw { width: 13mm; }
+  .card .dot { width: 9.5mm; height: 9.5mm; }
+
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4mm; margin: auto 12mm 9mm; padding-top: 4mm; border-top: 1px solid var(--outline-variant); }
+  .steps div { display: flex; gap: 3mm; align-items: flex-start; }
+  .steps strong { font-family: var(--display); font-size: 20pt; line-height: 1; color: var(--copper); font-weight: 600; }
+  .steps b { display: block; font-family: var(--display); font-size: 9.5pt; }
+  .steps span { color: var(--on-surface-variant); font-size: 7.5pt; }
+
+  .sw { text-align: center; }
+  .dot { width: 10.5mm; height: 10.5mm; border-radius: 50%; margin: 0 auto 1.2mm; position: relative; overflow: hidden;
+         box-shadow: inset 0 0 0 1px rgb(0 0 0 / .12), 0 1px 2px rgb(0 0 0 / .15); }
+  /* brillo genérico de plástico */
+  .dot::after { content: ''; position: absolute; inset: 0; border-radius: 50%; background: radial-gradient(circle at 32% 28%, rgb(255 255 255 / .45), transparent 42%); }
+  .matte .dot::after { background: radial-gradient(circle at 32% 28%, rgb(255 255 255 / .14), transparent 50%); }
+  .silk .dot::after { background: linear-gradient(125deg, transparent 25%, rgb(255 255 255 / .7) 45%, transparent 60%); }
+  .sparkle .dot::before { content: ''; position: absolute; inset: 0; background-image:
+      radial-gradient(circle, rgb(255 255 255 / .9) .25mm, transparent .35mm),
+      radial-gradient(circle, rgb(255 230 180 / .8) .2mm, transparent .3mm);
+    background-size: 2.1mm 2.3mm, 1.7mm 1.5mm; background-position: 0 0, .8mm .6mm; }
+  .clear .dot { background-color: #fff !important; background-image: conic-gradient(#e6e1d8 25%, #fff 0 50%, #e6e1d8 0 75%, #fff 0) !important; background-size: 2.4mm 2.4mm !important; }
+  .clear .dot i { position: absolute; inset: 0; border-radius: 50%; }
+  .sw b { display: block; font-size: 6.8pt; line-height: 1.15; font-weight: 600; }
+  .sw small { display: block; font-size: 5.6pt; line-height: 1.15; color: var(--outline); margin-top: .3mm; }
+
+  /* --- Cierre --- */
+  .note { color: var(--outline); font-size: 6.8pt; padding: 0 12mm 4mm; margin-top: auto; }
+  .cta { background: var(--ink); color: var(--ink-strong); padding: 7mm 12mm; display: grid; grid-template-columns: 1.3fr 1fr; gap: 8mm; align-items: center; position: relative; }
+  .cta::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 1.4mm; background: linear-gradient(90deg, var(--primary), #f9871c 40%, var(--copper)); }
+  .cta h2 { font-family: var(--display); font-weight: 600; font-size: 17pt; line-height: 1.1; letter-spacing: -.02em; }
+  .cta h2 em { font-style: normal; color: var(--copper); }
+  .cta p { color: var(--ink-text); margin-top: 2mm; }
+  .cta ul { list-style: none; display: grid; gap: 2mm; }
+  .cta li { display: flex; justify-content: space-between; gap: 4mm; border-bottom: 1px solid var(--ink-line); padding-bottom: 1.6mm; }
+  .cta li span { color: var(--ink-text); font-size: 7.5pt; text-transform: uppercase; letter-spacing: .1em; }
+  .cta li b { font-family: var(--display); font-weight: 600; font-size: 10pt; }
+  .cta li:first-child b { color: var(--copper); font-size: 12pt; }
+</style>
+</head>
+<body>
+
+<!-- ============ PÁGINA 1: PLA ============ -->
+<section class="page">
+  <header class="hero">
+    <div class="hero-top">
+      <svg viewBox="0 0 401 112" role="img" aria-label="Lailu3D">
+        <defs>
+          <linearGradient id="cT" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F7CCA6"/><stop offset="1" stop-color="#CE8B52"/></linearGradient>
+          <linearGradient id="cF" x1="0" y1="0" x2=".35" y2="1"><stop offset="0" stop-color="#CE8B50"/><stop offset="1" stop-color="#8E5227"/></linearGradient>
+          <linearGradient id="cS" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8C4F22"/><stop offset="1" stop-color="#673717"/></linearGradient>
+          <linearGradient id="oT" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFBB5C"/><stop offset="1" stop-color="#F7891A"/></linearGradient>
+          <linearGradient id="oF" x1="0" y1="0" x2=".35" y2="1"><stop offset="0" stop-color="#FA9827"/><stop offset="1" stop-color="#DC6E09"/></linearGradient>
+          <linearGradient id="oS" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#D26A10"/><stop offset="1" stop-color="#A24B06"/></linearGradient>
+        </defs>
+        <g transform="translate(0 1) scale(0.53)">
+          <path fill="url(#cF)" d="M13.4 54 49.77 75 49.77 133 100 162 100 204 13.4 154Z"/>
+          <path fill="url(#cT)" d="M13.4 54 49.77 75 79.21 58 42.84 37Z"/>
+          <path fill="url(#cS)" d="M49.77 75 49.77 133 79.21 116 79.21 58Z"/>
+          <path fill="url(#cT)" d="M49.77 133 100 162 129.44 145 79.21 116Z"/>
+          <path fill="url(#cS)" d="M100 162 100 204 129.44 187 129.44 145Z"/>
+          <path fill="url(#oF)" d="M70.56 21 157.16 71 157.16 145 120.79 124 120.79 74 70.56 45Z"/>
+          <path fill="url(#oT)" d="M70.56 21 157.16 71 186.6 54 100 4Z"/>
+          <path fill="url(#oS)" d="M157.16 71 157.16 145 186.6 128 186.6 54Z"/>
+        </g>
+        <g transform="translate(128 28) scale(0.55)">
+          <g fill="#F9871C">
+            <path d="M0 0h25v77h33v23H0z"/>
+            <path fill-rule="evenodd" d="M94 0h26l26 100h-25l-4-17h-20l-4 17H68zm7 61h12l-6-26z"/>
+            <path d="M156 0h25v100h-25z"/>
+            <path d="M191 0h25v77h33v23h-58z"/>
+            <path d="M259 0h25v57c0 13 5 21 12 21s12-8 12-21V0h25v58c0 26-15 42-37 42s-37-16-37-42z"/>
+          </g>
+          <g fill="#C4825F">
+            <path d="M345 0h62v19l-23 22c15 2 25 14 25 30 0 18-14 31-33 31-15 0-28-8-33-21l22-9c3 6 6 9 11 9 6 0 10-4 10-10s-4-10-11-10h-9V52l19-19h-40z"/>
+            <path fill-rule="evenodd" d="M419 0h34c26 0 42 20 42 50s-16 50-42 50h-34zm25 22v56h9c12 0 17-11 17-28s-5-28-17-28z"/>
+          </g>
+        </g>
+      </svg>
+      <span class="chip">Filamentos Bambu Lab</span>
+    </div>
+    <h1>Elige el color<br>de tu <em>pieza</em>.</h1>
+    <p>Imprimimos con filamentos originales Bambu Lab en PLA y PETG. Más de 80 colores y acabados para tus figuras, regalos, prototipos y piezas funcionales.</p>
+  </header>
+
+  <div class="body">
+    <div class="compare">
+      <div>
+        <h3>PLA</h3>
+        <p><b>Detalle fino y acabados vistosos:</b> mate, seda, metálico, madera, mármol, brillantina y degradados. Ideal para decoración, figuras, regalos y maquetas.</p>
+      </div>
+      <div>
+        <h3>PETG</h3>
+        <p><b>Más resistente al impacto, al calor y a la intemperie.</b> Ideal para piezas funcionales, soportes, uso en exteriores y objetos de uso diario.</p>
+      </div>
+    </div>
+
+    <div class="fam" data-fam="basic"></div>
+    <div class="fam matte" data-fam="matte"></div>
+  </div>
+  <div class="steps">
+    <div><strong>1</strong><p><b>Elige el material</b><span>PLA para lucir, PETG para resistir.</span></p></div>
+    <div><strong>2</strong><p><b>Elige el color</b><span>Anota el nombre tal como aparece aquí.</span></p></div>
+    <div><strong>3</strong><p><b>Escríbenos</b><span>Por WhatsApp, con tu idea o archivo.</span></p></div>
+  </div>
+</section>
+
+<!-- ============ PÁGINA 2: PLA especiales + PETG ============ -->
+<section class="page">
+  <div class="body" style="padding-top: 9mm">
+    <div class="fam">
+      <div class="fam-head"><div><div class="eyebrow">PLA</div><h2>Acabados especiales</h2></div><span>Efectos que se notan a simple vista</span><span class="n" id="n-esp"></span></div>
+      <div class="cards" id="especiales"></div>
+    </div>
+    <div class="fam">
+      <div class="fam-head"><div><div class="eyebrow">PETG</div><h2>Resistencia para el día a día</h2></div><span>Piezas funcionales y exteriores</span><span class="n" id="n-petg"></span></div>
+      <div class="cards" id="petg"></div>
+    </div>
+  </div>
+  <p class="note">Los colores impresos son referenciales: el tono real del filamento puede variar. Disponibilidad sujeta a stock — consúltanos antes de confirmar tu pedido.</p>
+  <footer class="cta">
+    <div>
+      <h2>¿Ya elegiste tu color?<br><em>Cotiza tu pieza.</em></h2>
+      <p>Envíanos el nombre del color y tu idea o archivo. Te respondemos con la propuesta. Talleres en Loja y Cuenca, entregas a todo el Ecuador.</p>
+    </div>
+    <ul>
+      <li><span>WhatsApp</span><b>+593 99 401 6900</b></li>
+      <li><span>Instagram · TikTok</span><b>@lailu3d</b></li>
+      <li><span>Web</span><b>lailu3d.vercel.app</b></li>
+    </ul>
+  </footer>
+</section>
+
+<script>
+// [nombre ES, nombre Bambu, fondo CSS]. Hex aproximados a los colores oficiales de Bambu Lab.
+const BK = '#1b1b1c', WH = '#f7f6f2';
+const fam = {
+  basic: { eyebrow: 'PLA', t: 'PLA Basic', d: 'El clásico: brillo suave, colores vivos y gran detalle', c: [
+    ['Negro','Black',BK],['Blanco jade','Jade White',WH],['Beige','Beige','#f7e6de'],['Gris claro','Light Grey','#d1d3d5'],['Plata','Silver','#a6a9aa'],
+    ['Gris','Gray','#8e9089'],['Gris azulado','Blue Gray','#5b6579'],['Amarillo','Yellow','#f4ee2a'],['Amarillo girasol','Sunflower Yellow','#fec600'],['Dorado','Gold','#e4bd68'],
+    ['Naranja calabaza','Pumpkin Orange','#ff9016'],['Naranja','Orange','#ff6a13'],['Rojo','Red','#c12e1f'],['Rojo granate','Maroon Red','#9d2235'],['Rosado','Pink','#f55a74'],
+    ['Rosado fucsia','Hot Pink','#f5547c'],['Magenta','Magenta','#ec008c'],['Morado','Purple','#5e43b7'],['Púrpura índigo','Indigo Purple','#482960'],['Azul','Blue','#0a2989'],
+    ['Azul cobalto','Cobalt Blue','#0056b8'],['Cian','Cyan','#0086d6'],['Turquesa','Turquoise','#00b1b7'],['Verde Bambu','Bambu Green','#00ae42'],['Verde muérdago','Mistletoe Green','#3f8e43'],
+    ['Bronce','Bronze','#847d48'],['Café','Brown','#9d432c'],['Café cacao','Cocoa Brown','#6f5034']]},
+  matte: { eyebrow: 'PLA', t: 'PLA Matte', d: 'Acabado mate, sin reflejos y con capas casi invisibles', c: [
+    ['Carbón','Charcoal','#2b2b2d'],['Blanco marfil','Ivory White','#f4f1e8'],['Blanco hueso','Bone White','#cbc6b8'],['Arena desierto','Desert Tan','#e8dbb7'],['Café latte','Latte Brown','#d3b7a7'],
+    ['Caramelo','Caramel','#ae835b'],['Terracota','Terracotta','#b15533'],['Café oscuro','Dark Brown','#7d6556'],['Chocolate oscuro','Dark Chocolate','#4d3324'],['Rojo oscuro','Dark Red','#bb3d43'],
+    ['Ciruela','Plum','#950051'],['Rosa sakura','Sakura Pink','#e8afcf'],['Lila','Lilac Purple','#ae96d4'],['Azul hielo','Ice Blue','#a3d8e1'],['Celeste','Sky Blue','#56b7e6'],
+    ['Azul marino','Marine Blue','#0078bf'],['Azul oscuro','Dark Blue','#042f56'],['Verde oscuro','Dark Green','#68724d']]},
+};
+const especiales = [
+  { t: 'PLA Silk+', d: 'Brillo sedoso de efecto satinado', cls: 'silk', c: [
+    ['Dorado seda','Gold','linear-gradient(135deg,#f6c55a,#c98a14)'],['Plata seda','Silver','linear-gradient(135deg,#eceef0,#9a9ea3)'],['Amanecer radiante','Dawn Radiance','linear-gradient(135deg,#f6a6c1,#f2c46b 50%,#9b7fd6)']]},
+  { t: 'PLA Gradient', d: 'El color cambia a lo largo de la pieza', c: [
+    ['Algodón de azúcar','Cotton Candy Cloud','linear-gradient(135deg,#f7b2d0,#f6f2f7 50%,#9fd3f0)'],['Arándano chicle','Blueberry Bubblegum','linear-gradient(135deg,#3d6fd8,#b38be0 50%,#f59ac4)'],['Cítrico rosado','Pink Citrus','linear-gradient(135deg,#f57aa6,#ff9e4a 55%,#ffd84a)']]},
+  { t: 'PLA Metal', d: 'Reflejo metálico, ideal para trofeos y detalles', cls: 'silk', c: [
+    ['Azul cobalto','Cobalt Blue Metallic','linear-gradient(135deg,#6f9ad0,#2a4f80)'],['Oro iridio','Iridium Gold Metallic','linear-gradient(135deg,#e2cc95,#9c7f45)'],['Cobre','Copper Brown Metallic','linear-gradient(135deg,#d08a62,#7f4428)']]},
+  { t: 'PLA Sparkle', d: 'Brillantina incrustada en el material', cls: 'sparkle', c: [
+    ['Rojo carmesí','Crimson Red','#792b36'],['Púrpura real','Royal Purple','#4a3a6b']]},
+  { t: 'PLA Wood', d: 'Aspecto y tacto de madera natural', cls: 'matte', c: [
+    ['Abedul clásico','Classic Birch','repeating-linear-gradient(100deg,#c9a97a 0 1.2mm,#b38f5f 1.2mm 1.6mm)'],['Roble blanco','White Oak','repeating-linear-gradient(100deg,#dccaa6 0 1.3mm,#c7b28a 1.3mm 1.7mm)']]},
+  { t: 'PLA Marble', d: 'Textura de piedra con vetas granito', cls: 'matte', c: [
+    ['Granito blanco','White Granite','radial-gradient(circle at 30% 40%,#777 .3mm,transparent .5mm) 0 0/1.9mm 1.7mm,radial-gradient(circle,#aaa .25mm,transparent .4mm) .7mm .5mm/1.4mm 1.5mm,#ecebe7'],
+    ['Granito rojo','Red Granite','radial-gradient(circle at 30% 40%,#3d1a12 .3mm,transparent .5mm) 0 0/1.9mm 1.7mm,radial-gradient(circle,#e3b2a0 .25mm,transparent .4mm) .7mm .5mm/1.4mm 1.5mm,#ad4e38']]},
+  { t: 'PLA-CF', d: 'Con fibra de carbono: más rígido y estable, acabado mate', cls: 'matte', c: [
+    ['Azul jean','Jeans Blue','#6e88bc'],['Rojo borgoña','Burgundy Red','#951e23']]},
+  { t: 'PLA Lite · PLA Aero', d: 'Lite para prototipos y piezas rápidas · Aero, ultraligero para aeromodelismo', c: [
+    ['Negro','Lite Black',BK],['Blanco','Lite White',WH],['Azul','Lite Blue','#1f4fa8'],['Rojo','Lite Red','#c8312b'],['Blanco aero','Aero White','#f1f0ec']]},
+];
+const petg = [
+  { t: 'PETG Basic', d: 'Uso general: resistente, brillante y apto para exteriores', c: [
+    ['Negro','Black',BK],['Blanco','White',WH],['Gris','Gray','#8e9089'],['Rojo','Red','#c12e1f']]},
+  { t: 'PETG Translucent', d: 'Deja pasar la luz: lámparas, difusores y vitrales', cls: 'clear', c: [
+    ['Transparente','Clear','rgb(235 240 242 / .35)'],['Oliva','Olive','rgb(116 140 69 / .75)'],['Verde azulado','Teal','rgb(0 159 161 / .75)'],['Café','Brown','rgb(138 90 58 / .75)'],['Rosado','Pink','rgb(240 140 150 / .7)'],['Naranja','Orange','rgb(255 145 26 / .75)']]},
+  { t: 'PETG-HF', d: 'Alta velocidad, buena resistencia y acabado limpio', c: [
+    ['Negro','Black',BK],['Blanco','White',WH],['Gris','Grey','#adb1b2'],['Verde bosque','Forest Green','#39541a'],['Café maní','Peanut Brown','#875718']]},
+  { t: 'PETG-CF', d: 'Con fibra de carbono: ligero, rígido y acabado mate', cls: 'matte', c: [
+    ['Negro','Black','#2a2a2c'],['Azul índigo','Indigo Blue','#324585'],['Rojo ladrillo','Brick Red','#9f332a']]},
+];
+
+const sw = ([es, en, bg]) => `<div class="sw"><div class="dot" style="background:${bg}"><i style="background:${bg}"></i></div><b>${es}</b><small>${en}</small></div>`;
+const total = l => l.reduce((n, f) => n + f.c.length, 0);
+
+document.querySelectorAll('[data-fam]').forEach(el => {
+  const f = fam[el.dataset.fam];
+  el.innerHTML = `<div class="fam-head"><div><div class="eyebrow">${f.eyebrow}</div><h2>${f.t}</h2></div><span>${f.d}</span><span class="n">${f.c.length} colores</span></div><div class="grid">${f.c.map(sw).join('')}</div>`;
+});
+const cards = (id, list) => document.getElementById(id).innerHTML = list.map(f =>
+  `<div class="card ${f.cls || ''}" style="flex: 1 1 calc(${f.c.length} * 13mm + 6mm + 2px)"><h3>${f.t}</h3><p>${f.d}</p><div class="grid">${f.c.map(sw).join('')}</div></div>`).join('');
+cards('especiales', especiales);
+cards('petg', petg);
+document.getElementById('n-esp').textContent = total(especiales) + ' colores';
+document.getElementById('n-petg').textContent = total(petg) + ' colores';
+</script>
+</body>
+</html>

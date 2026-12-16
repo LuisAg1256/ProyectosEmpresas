@@ -1,0 +1,515 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-16T21:35:30+00:00",
+  "title": "Design System: Lailu3D",
+  "extensions": {
+    "colorMeta": {
+      "primary": {
+        "role": "primary",
+        "displayName": "Cobre de boquilla",
+        "canonical": "#894d0d",
+        "tonalRamp": [
+          "#221303",
+          "#3e2306",
+          "#593208",
+          "#74410b",
+          "#894d0d",
+          "#b28b62",
+          "#d6c1aa",
+          "#f3ede7"
+        ]
+      },
+      "primary-container": {
+        "role": "primary",
+        "displayName": "Cobre de boquilla templado",
+        "canonical": "#a76526",
+        "tonalRamp": [
+          "#2a190a",
+          "#4b2d11",
+          "#6d4219",
+          "#8e5620",
+          "#a76526",
+          "#c69b72",
+          "#e0c9b3",
+          "#f6f0e9"
+        ]
+      },
+      "copper": {
+        "role": "secondary",
+        "displayName": "Filamento cobre",
+        "canonical": "#c8873f",
+        "tonalRamp": [
+          "#322210",
+          "#5a3d1c",
+          "#825829",
+          "#aa7336",
+          "#c8873f",
+          "#dbb182",
+          "#ecd5bc",
+          "#faf3ec"
+        ]
+      },
+      "copper-hover": {
+        "role": "secondary",
+        "displayName": "Filamento cobre denso",
+        "canonical": "#b87333",
+        "tonalRamp": [
+          "#2e1d0d",
+          "#533417",
+          "#784b21",
+          "#9c622b",
+          "#b87333",
+          "#d1a47a",
+          "#e6ceb8",
+          "#f8f1eb"
+        ]
+      },
+      "tertiary": {
+        "role": "tertiary",
+        "displayName": "Ámbar de extrusión",
+        "canonical": "#8d4b00",
+        "tonalRamp": [
+          "#231300",
+          "#3f2200",
+          "#5c3100",
+          "#784000",
+          "#8d4b00",
+          "#b58a59",
+          "#d7c0a6",
+          "#f4ede6"
+        ]
+      },
+      "surface": {
+        "role": "neutral",
+        "displayName": "Papel de boceto",
+        "canonical": "#fbf9f5",
+        "tonalRamp": [
+          "#3f3e3d",
+          "#71706e",
+          "#a3a29f",
+          "#d5d4d0",
+          "#fbf9f5",
+          "#fcfbf8",
+          "#fefdfc",
+          "#fffefe"
+        ]
+      },
+      "surface-lowest": {
+        "role": "neutral",
+        "displayName": "Papel nuevo",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#404040",
+          "#737373",
+          "#a6a6a6",
+          "#d9d9d9",
+          "#ffffff",
+          "#ffffff",
+          "#ffffff",
+          "#ffffff"
+        ]
+      },
+      "surface-low": {
+        "role": "neutral",
+        "displayName": "Papel usado",
+        "canonical": "#f5f2eb",
+        "tonalRamp": [
+          "#3d3c3b",
+          "#6e6d6a",
+          "#9f9d99",
+          "#d0cec8",
+          "#f5f2eb",
+          "#f8f7f2",
+          "#fcfaf8",
+          "#fefefd"
+        ]
+      },
+      "surface-container": {
+        "role": "neutral",
+        "displayName": "Cartón de mesa",
+        "canonical": "#efebe2",
+        "tonalRamp": [
+          "#3c3b38",
+          "#6c6a66",
+          "#9b9993",
+          "#cbc8c0",
+          "#efebe2",
+          "#f5f2ec",
+          "#f9f8f5",
+          "#fdfdfc"
+        ]
+      },
+      "on-surface": {
+        "role": "neutral",
+        "displayName": "Grafito",
+        "canonical": "#18191c",
+        "tonalRamp": [
+          "#060607",
+          "#0b0b0d",
+          "#101012",
+          "#141518",
+          "#18191c",
+          "#696a6b",
+          "#aeaeb0",
+          "#e8e8e8"
+        ]
+      },
+      "on-surface-variant": {
+        "role": "neutral",
+        "displayName": "Grafito tostado",
+        "canonical": "#524439",
+        "tonalRamp": [
+          "#14110e",
+          "#251f1a",
+          "#352c25",
+          "#463a30",
+          "#524439",
+          "#8f857e",
+          "#c2beba",
+          "#eeeceb"
+        ]
+      },
+      "outline-variant": {
+        "role": "neutral",
+        "displayName": "Piedra de banco",
+        "canonical": "#e5e0d8",
+        "tonalRamp": [
+          "#393836",
+          "#676561",
+          "#95928c",
+          "#c3beb8",
+          "#e5e0d8",
+          "#eeebe6",
+          "#f6f4f1",
+          "#fcfcfb"
+        ]
+      },
+      "outline": {
+        "role": "neutral",
+        "displayName": "Piedra oscura",
+        "canonical": "#857467",
+        "tonalRamp": [
+          "#211d1a",
+          "#3c342e",
+          "#564b43",
+          "#716358",
+          "#857467",
+          "#b0a59c",
+          "#d4ceca",
+          "#f3f1f0"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Noche de taller",
+        "canonical": "#0e0f11",
+        "tonalRamp": [
+          "#040404",
+          "#060708",
+          "#090a0b",
+          "#0c0d0e",
+          "#0e0f11",
+          "#626364",
+          "#ababac",
+          "#e7e7e7"
+        ]
+      },
+      "ink-raised": {
+        "role": "neutral",
+        "displayName": "Noche alzada",
+        "canonical": "#16171a",
+        "tonalRamp": [
+          "#060606",
+          "#0a0a0c",
+          "#0e0f11",
+          "#131416",
+          "#16171a",
+          "#68686a",
+          "#adaeaf",
+          "#e8e8e8"
+        ]
+      },
+      "ink-line": {
+        "role": "neutral",
+        "displayName": "Junta nocturna",
+        "canonical": "#2c2f36",
+        "tonalRamp": [
+          "#0b0c0e",
+          "#141518",
+          "#1d1f23",
+          "#25282e",
+          "#2c2f36",
+          "#76787c",
+          "#b5b6b9",
+          "#eaeaeb"
+        ]
+      },
+      "ink-text": {
+        "role": "neutral",
+        "displayName": "Ceniza",
+        "canonical": "#a09b92",
+        "tonalRamp": [
+          "#282724",
+          "#484642",
+          "#68655f",
+          "#88847c",
+          "#a09b92",
+          "#c1beb8",
+          "#dedcd9",
+          "#f6f5f4"
+        ]
+      },
+      "ink-strong": {
+        "role": "neutral",
+        "displayName": "Hueso nocturno",
+        "canonical": "#f2f0ec",
+        "tonalRamp": [
+          "#3c3c3b",
+          "#6d6c6a",
+          "#9d9c99",
+          "#ceccc9",
+          "#f2f0ec",
+          "#f7f5f3",
+          "#fafaf8",
+          "#fefefd"
+        ]
+      },
+      "error": {
+        "role": "neutral",
+        "displayName": "Rojo de aviso",
+        "canonical": "#ba1a1a"
+      },
+      "error-container": {
+        "role": "neutral",
+        "displayName": "Rojo suave",
+        "canonical": "#ffdad6"
+      },
+      "on-error-container": {
+        "role": "neutral",
+        "displayName": "Rojo tinta",
+        "canonical": "#93000a"
+      },
+      "sand-1": {
+        "role": "neutral",
+        "displayName": "Arena clara",
+        "canonical": "#f7f2e8"
+      },
+      "sand-2": {
+        "role": "neutral",
+        "displayName": "Arena media",
+        "canonical": "#efe6d6"
+      },
+      "sand-3": {
+        "role": "neutral",
+        "displayName": "Arena honda",
+        "canonical": "#e9dec9"
+      }
+    },
+    "typographyMeta": {
+      "display-lg": {
+        "displayName": "display-lg",
+        "purpose": "Titular de portada y cierre en escritorio."
+      },
+      "display-lg-mobile": {
+        "displayName": "display-lg-mobile",
+        "purpose": "Titular de portada en móvil."
+      },
+      "headline-lg": {
+        "displayName": "headline-lg",
+        "purpose": "Títulos de sección en escritorio."
+      },
+      "headline-lg-mobile": {
+        "displayName": "headline-lg-mobile",
+        "purpose": "Títulos de sección en móvil."
+      },
+      "headline-md": {
+        "displayName": "headline-md",
+        "purpose": "Cifras y tarjetas anchas."
+      },
+      "headline-sm": {
+        "displayName": "headline-sm",
+        "purpose": "Nombre de tarjeta y precio."
+      },
+      "body-lg": {
+        "displayName": "body-lg",
+        "purpose": "Entradillas."
+      },
+      "body-md": {
+        "displayName": "body-md",
+        "purpose": "Texto corrido y campos."
+      },
+      "body-sm": {
+        "displayName": "body-sm",
+        "purpose": "Notas y resúmenes."
+      },
+      "label-md": {
+        "displayName": "label-md",
+        "purpose": "Etiquetas en mayúsculas."
+      },
+      "label-sm": {
+        "displayName": "label-sm",
+        "purpose": "Chips, insignias y micro-datos en mayúsculas."
+      }
+    },
+    "shadows": [
+      {
+        "name": "relieve",
+        "value": "0 1px 2px rgb(24 25 28 / 0.1), 0 8px 18px -6px rgb(82 68 57 / 0.24)",
+        "purpose": "Reposo de botones y tarjetas."
+      },
+      {
+        "name": "relieve-alto",
+        "value": "0 2px 4px rgb(24 25 28 / 0.1), 0 20px 40px -12px rgb(137 77 13 / 0.32)",
+        "purpose": "Hover."
+      },
+      {
+        "name": "hundido",
+        "value": "0 1px 2px rgb(24 25 28 / 0.16)",
+        "purpose": "Botón presionado."
+      },
+      {
+        "name": "elev-3",
+        "value": "0 16px 40px -8px rgb(137 77 13 / 0.12), 0 4px 12px rgb(26 27 30 / 0.06)",
+        "purpose": "Foto de portada, menú móvil, botón flotante."
+      }
+    ],
+    "motion": [
+      {
+        "name": "revelar",
+        "value": "aparecer linear both; animation-timeline: view()",
+        "purpose": "Entrada al hacer scroll."
+      },
+      {
+        "name": "pulso",
+        "value": "pulso 2.4s ease-in-out infinite",
+        "purpose": "Punto de estado."
+      },
+      {
+        "name": "hover-foto",
+        "value": "transform 700ms ease-out; scale(1.05)",
+        "purpose": "Fotos de galería."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Botón principal",
+      "kind": "button",
+      "description": "Acción principal.",
+      "html": "<button class=\"ds-bp\">Cotizar mi idea</button>",
+      "css": ".ds-bp{font-family:'Space Grotesk Variable',system-ui,sans-serif;font-size:15px;font-weight:500;height:44px;padding:0 20px;border-radius:4px;cursor:pointer;transition:background-color .15s,border-color .15s;background:#894d0d;color:#fff;border:0}.ds-bp:hover{background:#a76526}.ds-bp:active{background:#6d3a00}.ds-bp:focus-visible{outline:1px solid #894d0d;outline-offset:2px}.ds-bp{box-shadow:0 1px 2px rgb(24 25 28 / 0.1), 0 8px 18px -6px rgb(82 68 57 / 0.24);transition:background-color .15s,border-color .15s,box-shadow .15s,translate .15s}.ds-bp:hover{translate:0 -1px;box-shadow:0 2px 4px rgb(24 25 28 / 0.1), 0 20px 40px -12px rgb(137 77 13 / 0.32)}.ds-bp:active{translate:0 1px;box-shadow:0 1px 2px rgb(24 25 28 / 0.16)}@media (prefers-reduced-motion:reduce){.ds-bp:hover,.ds-bp:active{translate:none}}",
+      "refersTo": "button-primary"
+    },
+    {
+      "name": "Botón secundario",
+      "kind": "button",
+      "description": "Acción alternativa.",
+      "html": "<button class=\"ds-bs\">Ver catálogo</button>",
+      "css": ".ds-bs{font-family:'Space Grotesk Variable',system-ui,sans-serif;font-size:15px;font-weight:500;height:44px;padding:0 20px;border-radius:4px;cursor:pointer;transition:background-color .15s,border-color .15s;background:#fff;color:#18191c;border:1px solid #e5e0d8}.ds-bs:hover{border-color:#894d0d;background:#f5f2eb}.ds-bs:active{background:#efebe2}.ds-bs:focus-visible{outline:1px solid #894d0d;outline-offset:2px}.ds-bs{box-shadow:0 1px 2px rgb(24 25 28 / 0.1), 0 8px 18px -6px rgb(82 68 57 / 0.24);transition:background-color .15s,border-color .15s,box-shadow .15s,translate .15s}.ds-bs:hover{translate:0 -1px;box-shadow:0 2px 4px rgb(24 25 28 / 0.1), 0 20px 40px -12px rgb(137 77 13 / 0.32)}.ds-bs:active{translate:0 1px;box-shadow:0 1px 2px rgb(24 25 28 / 0.16)}@media (prefers-reduced-motion:reduce){.ds-bs:hover,.ds-bs:active{translate:none}}",
+      "refersTo": "button-secondary"
+    },
+    {
+      "name": "Botón fantasma",
+      "kind": "button",
+      "description": "Acción discreta.",
+      "html": "<button class=\"ds-bg\">Volver</button>",
+      "css": ".ds-bg{font-family:'Space Grotesk Variable',system-ui,sans-serif;font-size:15px;font-weight:500;height:44px;padding:0 20px;border-radius:4px;cursor:pointer;transition:background-color .15s,border-color .15s;background:transparent;color:#524439;border:0}.ds-bg:hover{background:#efebe2;color:#18191c}.ds-bg:active{background:#e8e4dc}.ds-bg:focus-visible{outline:1px solid #894d0d;outline-offset:2px}",
+      "refersTo": "button-ghost"
+    },
+    {
+      "name": "Campo",
+      "kind": "input",
+      "description": "Campo del cotizador.",
+      "html": "<input class=\"ds-in\" placeholder=\"Describe tu idea\" aria-label=\"Idea\">",
+      "css": ".ds-in{height:44px;padding:0 12px;border:1px solid #857467;border-radius:4px;background:#fff;color:#18191c;font-size:15px}.ds-in:hover{border-color:#857467}.ds-in:focus-visible{outline:1px solid #894d0d;border-color:#894d0d}",
+      "refersTo": "input"
+    },
+    {
+      "name": "Chip técnico",
+      "kind": "chip",
+      "description": "Material o medida.",
+      "html": "<span class=\"ds-ch\">PLA</span>",
+      "css": ".ds-ch{font-family:'Space Grotesk Variable',system-ui,sans-serif;font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:2px 8px;border:1px solid #e5e0d8;border-radius:2px;background:#efebe2;color:#18191c}",
+      "refersTo": "chip"
+    },
+    {
+      "name": "Tarjeta",
+      "kind": "card",
+      "description": "Superficie de estudio.",
+      "html": "<div class=\"ds-cd\">Lámpara retrato</div>",
+      "css": ".ds-cd{font-family:'Space Grotesk Variable',system-ui,sans-serif;padding:24px;border:1px solid #e5e0d8;border-radius:8px;background:#fff;color:#18191c;box-shadow:0 1px 2px rgb(24 25 28 / 0.1), 0 8px 18px -6px rgb(82 68 57 / 0.24)}.ds-cd:hover{border-color:#c8873f}",
+      "refersTo": "card"
+    },
+    {
+      "name": "Enlace de navegación",
+      "kind": "nav",
+      "description": "Subrayado cobre que crece.",
+      "html": "<a class=\"ds-nv\" href=\"#\">Catálogo</a>",
+      "css": ".ds-nv{color:#524439;text-decoration:none;font-size:15px;padding-bottom:2px;background:linear-gradient(#c8873f,#c8873f) left bottom/0 1px no-repeat;transition:background-size .3s,color .15s}.ds-nv:hover{color:#18191c;background-size:100% 1px}.ds-nv:active{color:#894d0d}.ds-nv:focus-visible{outline:1px solid #894d0d;outline-offset:2px}"
+    },
+    {
+      "name": "Regla de medición",
+      "kind": "custom",
+      "description": "Firma visual.",
+      "html": "<div class=\"ds-rg\" aria-hidden=\"true\"></div>",
+      "css": ".ds-rg{width:240px;height:8px;background:linear-gradient(90deg,#857467 1px,transparent 1px) 0 0/40px 100% repeat-x,linear-gradient(90deg,#857467 1px,transparent 1px) 0 0/8px 45% repeat-x}"
+    }
+  ],
+  "narrative": {
+    "northStar": "El banco del taller",
+    "overview": "Lailu3D se ve como el banco de un taller donde se acaba de dejar una pieza: papel de boceto, cobre y la foto real encima. La precisión aparece en los detalles (reglas de milímetros, cuadrícula de cama, cifras tabulares) y la calidez en las superficies.",
+    "keyCharacteristics": [
+      "Fotografía real de piezas como protagonista.",
+      "Superficies cálidas, solo modo claro, con un pie oscuro fijo.",
+      "Cobre en dos funciones: leer y decorar.",
+      "La regla de medición como firma.",
+      "Movimiento solo con CSS."
+    ],
+    "rules": [
+      {
+        "name": "The La regla de los dos cobres",
+        "body": "Lo que se lee sobre claro va en Cobre de boquilla; Filamento cobre solo decora, salvo sobre Noche de taller. La única excepción es el degradado del titular grande de portada.",
+        "section": "colors"
+      },
+      {
+        "name": "The La regla de la placa grabada",
+        "body": "Las mayúsculas se reservan a etiquetas técnicas; los titulares van en frase normal y sin cursiva.",
+        "section": "typography"
+      },
+      {
+        "name": "The La regla de la pieza elevada",
+        "body": "Tarjetas y botones con relleno se sienten como objetos apoyados sobre el banco. Fantasma, contorno y pie oscuro quedan planos.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** usar clases de token (`bg-primary`, `border-outline-variant`), nunca hex en un componente.",
+      "**Do** mantener el texto en contraste 4,5:1 o más.",
+      "**Do** usar radios de 4px en botones e inputs, 8px en tarjetas y 12px en contenedores grandes.",
+      "**Do** poner cifras tabulares en precios y medidas.",
+      "**Do** terminar cada página sobre Papel de boceto, para que el pie funda sin costura.",
+      "**Do** apagar las animaciones con `prefers-reduced-motion`."
+    ],
+    "donts": [
+      "**Don't** añadir modo oscuro ni clases `dark:`.",
+      "**Don't** usar botones o inputs en forma de píldora.",
+      "**Don't** poner texto blanco sobre Filamento cobre (3:1).",
+      "**Don't** usar grises lila, azules digitales ni negro puro como lienzo.",
+      "**Don't** publicar cifras, clientes, testimonios o materiales que no sean reales."
+    ]
+  }
+}

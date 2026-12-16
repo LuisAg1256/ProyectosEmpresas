@@ -2,14 +2,10 @@
 /**
  * Envoltorio de ancho y ritmo vertical. Evita repetir el layout en cada bloque
  * de la landing: margenes laterales por token (`margin` / `margin-mobile`) y
- * encabezado opcional con etiqueta tecnica.
+ * encabezado opcional.
  */
 interface Props {
   id?: string;
-  /** Etiqueta corta en mayusculas sobre el titulo. */
-  etiqueta?: string;
-  /** Numeracion tecnica delante de la etiqueta (`01`). */
-  indice?: string;
   /**
    * Dato tipo placa grabada, alineado a la derecha del encabezado en
    * escritorio. Solo datos ciertos: es texto, no decoracion.
@@ -32,8 +28,6 @@ interface Props {
 
 const {
   id,
-  etiqueta,
-  indice,
   meta,
   titulo,
   descripcion,
@@ -64,22 +58,11 @@ const Titulo = `h${nivelTitulo}` as 'h1' | 'h2';
 >
   <div class={`mx-auto ${anchos[ancho]}`}>
     {
-      (etiqueta || titulo || descripcion) && (
+      (titulo || descripcion) && (
         <header
           class={`revelar mb-10 md:mb-14 ${centrado ? 'mx-auto max-w-2xl text-center' : 'flex flex-col gap-6 md:flex-row md:items-end md:justify-between'}`}
         >
           <div class={centrado ? '' : 'max-w-2xl'}>
-            {etiqueta && (
-              <p class={`mb-3 flex items-center gap-3 font-display text-label-md uppercase text-primary ${centrado ? 'justify-center' : ''}`}>
-                {indice && (
-                  <>
-                    <span class="tabular">{indice}</span>
-                    <span class="h-px w-6 bg-copper" aria-hidden="true" />
-                  </>
-                )}
-                {etiqueta}
-              </p>
-            )}
             {titulo && (
               <Titulo class="text-headline-lg-mobile md:text-headline-lg text-on-surface">
                 {titulo}

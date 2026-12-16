@@ -40,7 +40,7 @@ Plan de trabajo: [`../Doc/Plan de desarrollo - Lailu3D.md`](../Doc/Plan%20de%20d
   crea un archivo, no se toca código.
 - **Los talleres no son la cobertura.** `site.sucursales` son Loja y Cuenca,
   donde se produce; se entrega en todo el país. El texto de la cobertura vive en
-  i18n (`hero.region`, `panel.entregaValor`, `footer.region`), no en `site.ts`, y
+  i18n (`hero.region`, `cta.cobertura`, `footer.region`), no en `site.ts`, y
   `areaServed` del JSON-LD declara primero el país y luego las dos ciudades.
 - **Datos de la empresa una sola vez** en [`src/config/site.ts`](src/config/site.ts)
   (teléfono, redes, sucursales, URL). Cambiar ahí, nunca en los componentes.
@@ -68,11 +68,11 @@ Plan de trabajo: [`../Doc/Plan de desarrollo - Lailu3D.md`](../Doc/Plan%20de%20d
 
 ## Sistema de diseño
 
-Fuente de verdad: [`../Master/DESIGN.md`](../Master/DESIGN.md) — "Precision
-Industrial Studio" — y la pantalla de Stitch
-([`../Master/code.html`](../Master/code.html)). Traducido a tokens de Tailwind 4
-en el bloque `@theme` de [`src/styles/global.css`](src/styles/global.css). El
-rediseño de la Fase 8 está explicado en
+Fuente de verdad: [`DESIGN.md`](DESIGN.md), que describe lo que el sitio usa de
+verdad, traducido a tokens de Tailwind 4 en el bloque `@theme` de
+[`src/styles/global.css`](src/styles/global.css). `../Master/DESIGN.md` y la
+pantalla de Stitch ([`../Master/code.html`](../Master/code.html)) son el origen
+histórico. El rediseño de la Fase 8 está explicado en
 [`../Doc/Fase 8 - Mejora de diseno.md`](../Doc/Fase%208%20-%20Mejora%20de%20diseno.md).
 
 Trampas conocidas:
@@ -149,7 +149,8 @@ Trampas conocidas:
   tiene por qué estar instalada.
 - **La hoja de estilos va en línea** (`build.inlineStylesheets: 'always'`): era
   la única petición que bloqueaba el render.
-- **Cero JavaScript** salvo el cotizador, que Astro empotra en línea (~1,8 KB).
+- **Cero JavaScript** salvo el cotizador, que Astro empotra en línea (~1,8 KB),
+  y unas líneas en `Header.astro` que cierran el menú móvil al tocar un enlace.
   Si una página nueva necesita un `<script>`, es una decisión, no un descuido.
 
 ## Imágenes

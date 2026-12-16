@@ -9,7 +9,8 @@ export const slugsServicio = [
   'impresion-3d',
   'laser',
   'modelado',
-  'litofania',
+  'filamentos',
+  'lamparas',
 ] as const;
 
 export type SlugServicio = (typeof slugsServicio)[number];

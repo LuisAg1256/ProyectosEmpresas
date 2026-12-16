@@ -27,9 +27,9 @@ const redes = (Object.keys(site.redes) as Red[]).map((red) => ({
 
 const enlaces = [
   { texto: txt.nav.servicios, href: `${inicio}#servicios` },
-  { texto: txt.nav.catalogo, href: rutaLocalizada('/productos', idioma) },
   { texto: txt.nav.trabajos, href: rutaLocalizada('/trabajos', idioma) },
   { texto: txt.nav.comoFunciona, href: `${inicio}#como-funciona` },
+  { texto: txt.nav.catalogo, href: rutaLocalizada('/productos', idioma) },
   { texto: txt.nav.cotizar, href: rutaLocalizada('/cotizar', idioma) },
 ];
 ---
@@ -81,13 +81,13 @@ const enlaces = [
         <p class="font-display text-label-md uppercase text-ink-strong">
           {txt.footer.sitio}
         </p>
-        <ul class="mt-5 flex flex-col gap-3">
+        <ul class="mt-2 flex flex-col">
           {
             enlaces.map((enlace) => (
               <li>
                 <a
                   href={enlace.href}
-                  class="text-body-md transition-colors duration-200 hover:text-copper"
+                  class="inline-flex min-h-11 min-w-11 items-center text-body-md transition-colors duration-200 hover:text-copper"
                 >
                   {enlace.texto}
                 </a>
@@ -123,7 +123,7 @@ const enlaces = [
                   rel="noopener noreferrer"
                   aria-label={`${red.nombre} ${red.nick}`}
                   title={`${red.nombre} ${red.nick}`}
-                  class="flex size-10 items-center justify-center rounded-lg border border-ink-line bg-ink-raised text-ink-text transition-colors duration-200 hover:border-copper hover:text-copper focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-copper"
+                  class="flex size-11 items-center justify-center rounded-lg border border-ink-line bg-ink-raised text-ink-text transition-colors duration-200 hover:border-copper hover:text-copper focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-copper"
                 >
                   <IconoRed red={red.red} class="size-[18px]" />
                 </a>
