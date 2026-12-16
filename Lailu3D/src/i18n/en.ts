@@ -16,6 +16,7 @@ export const en: typeof es = {
     inicio: 'Home',
     servicios: 'Services',
     catalogo: 'Catalogue',
+    filamentos: 'Filaments',
     trabajos: 'Work',
     comoFunciona: 'How it works',
     cotizar: 'Get a quote',
@@ -235,21 +236,40 @@ export const en: typeof es = {
     meta: {
       titulo: 'Catalogue',
       descripcion:
-        'PLA filaments, figures, keychains and custom lamps. Reference prices, ordering over WhatsApp and delivery anywhere in Ecuador.',
+        '3D printed Christmas décor, personalised gifts, home organisers, keychains and lamps. Ordering over WhatsApp and delivery anywhere in Ecuador.',
     },
-    titulo: 'Products and filaments',
+    titulo: 'Printed pieces to order',
     descripcion:
-      'Reference prices in USD. Orders are closed over WhatsApp: press the button on a product page and the message goes out with its name, code and link.',
+      'Each piece is quoted by size, colour and personalisation. Orders are closed over WhatsApp: press the button on a product page and the message goes out with its name, code and link.',
     todos: 'All',
+    verFicha: 'View',
     ctaTitulo: 'Not finding what you need?',
     ctaTexto: 'We make pieces to measure. Tell us the idea and we will quote it.',
     ctaBoton: 'Quote a piece',
+  },
+
+  filamentos: {
+    meta: {
+      titulo: 'Filaments',
+      descripcion:
+        'Bambu Lab PLA filaments, 1 kg spools with a reference price. Ordering over WhatsApp and delivery anywhere in Ecuador.',
+    },
+    titulo: 'Filaments for 3D printing',
+    descripcion:
+      'Bambu Lab 1 kg, 1.75 mm spools. Reference prices in USD: press the button on a product page and the WhatsApp message goes out with the filament name, code and link.',
+    ctaTitulo: 'Looking for another colour or material?',
+    ctaTexto: 'We work with the full Bambu Lab catalogue. Tell us which one you need and we will confirm price and availability.',
+    ctaBoton: 'Ask on WhatsApp',
   },
 
   producto: {
     pedir: 'Order on WhatsApp',
     notaPedir:
       'WhatsApp opens with the name, the code and the link of this product already written. We confirm availability and arrange delivery there.',
+    notaCotizar:
+      'WhatsApp opens with the name, the code and the link of this piece already written. We confirm price, colours and delivery time there.',
+    condicionesPieza: ['Colour of your choice', 'Ships across Ecuador'],
+    fotos: 'Product photos',
     descripcion: 'Description',
     relacionados: 'More in the same category',
     especificaciones: {

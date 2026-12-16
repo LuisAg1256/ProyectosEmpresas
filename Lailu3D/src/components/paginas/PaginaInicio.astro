@@ -162,7 +162,7 @@ const waIdea = waGeneral(idioma, ruta('/'));
             <li class:list={['revelar', ancha]}>
               {/* El cotizador llega con el servicio ya elegido. */}
               <a
-                href={filamentos ? ruta('/productos') : `${ruta('/cotizar')}?servicio=${slug}`}
+                href={filamentos ? ruta('/filamentos') : `${ruta('/cotizar')}?servicio=${slug}`}
                 class="group relative isolate flex h-full flex-col overflow-hidden rounded-xl border border-outline-variant bg-surface-lowest p-6 shadow-relieve transition-[border-color,box-shadow] duration-300 hover:border-copper/60 hover:shadow-relieve-alto focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background md:p-8"
               >
                 {foto && (
@@ -279,7 +279,7 @@ const waIdea = waGeneral(idioma, ruta('/'));
     </ol>
   </Seccion>
 
-  {/* --- Filamentos: bloque compacto, el catálogo completo vive en `/productos` --- */}
+  {/* --- Filamentos: bloque compacto, la lista completa vive en `/filamentos` --- */}
   {
     catalogo.length > 0 && (
       <section id="catalogo" class="px-margin-mobile md:px-margin">
@@ -296,7 +296,7 @@ const waIdea = waGeneral(idioma, ruta('/'));
               ))}
             </ul>
           </div>
-          <Boton href={ruta('/productos')} variante="secondary" class="shrink-0">
+          <Boton href={ruta('/filamentos')} variante="secondary" class="shrink-0">
             {txt.inicio.destacados.cta}
           </Boton>
         </div>
